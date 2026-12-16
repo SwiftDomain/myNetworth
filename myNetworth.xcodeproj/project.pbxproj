@@ -47,6 +47,7 @@
 		3EAA004E2F000012001016E5 /* GoalCoach.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA004C2F000012001016E5 /* GoalCoach.swift */; };
 		3EAA00502F000012001016E5 /* CSVImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA004F2F000012001016E5 /* CSVImport.swift */; };
 		3EAA00522F000012001016E5 /* CSVImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00512F000012001016E5 /* CSVImportView.swift */; };
+		3EAA00552F000014001016E5 /* XyroxAd.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00542F000014001016E5 /* XyroxAd.swift */; };
 		3EBC70B02EFF1031009DF832 /* CategoryBreakdownTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EBC70AF2EFF1031009DF832 /* CategoryBreakdownTile.swift */; };
 /* End PBXBuildFile section */
 
@@ -125,6 +126,7 @@
 		3EAA004F2F000012001016E5 /* CSVImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSVImport.swift; sourceTree = "<group>"; };
 		3EAA00512F000012001016E5 /* CSVImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSVImportView.swift; sourceTree = "<group>"; };
 		3EAA00532F000013001016E5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		3EAA00542F000014001016E5 /* XyroxAd.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XyroxAd.swift; sourceTree = "<group>"; };
 		3EBC70AF2EFF1031009DF832 /* CategoryBreakdownTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryBreakdownTile.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -216,6 +218,7 @@
 				3EAA00442F00000F001016E5 /* QuickStartView.swift */,
 				3EAA004A2F000011001016E5 /* AskView.swift */,
 				3EAA00512F000012001016E5 /* CSVImportView.swift */,
+				3EAA00542F000014001016E5 /* XyroxAd.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -433,6 +436,7 @@
 				3EAA004D2F000012001016E5 /* GoalCoach.swift in Sources */,
 				3EAA00502F000012001016E5 /* CSVImport.swift in Sources */,
 				3EAA00522F000012001016E5 /* CSVImportView.swift in Sources */,
+				3EAA00552F000014001016E5 /* XyroxAd.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
