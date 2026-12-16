@@ -66,6 +66,7 @@ struct AccountsTab: View {
                         }
                     }
                     .padding()
+                    .lightLargeTitle()
                 }
             }
             .navigationTitle("Accounts")

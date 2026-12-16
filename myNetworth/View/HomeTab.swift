@@ -72,6 +72,7 @@ struct HomeTab: View {
                         }
                     }
                     .padding()
+                    .lightLargeTitle()
                 }
             }
             .navigationTitle("myNetworth")
