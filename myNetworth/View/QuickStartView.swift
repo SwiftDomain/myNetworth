@@ -84,10 +84,6 @@ struct QuickStartView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Skip") { dismiss() }
                 }
-                ToolbarItemGroup(placement: .keyboard) {
-                    Spacer()
-                    Button("Done") { focusedAccount = nil }
-                }
             }
             .safeAreaInset(edge: .bottom) {
                 startButton
@@ -200,11 +196,30 @@ struct QuickStartView: View {
 
     private var startButton: some View {
         VStack(spacing: 8) {
-            if !amounts.isEmpty {
-                Text("Net worth \(netWorth, format: currency)")
-                    .font(.subheadline)
-                    .bold()
-                    .privacySensitive()
+            if !amounts.isEmpty || focusedAccount != nil {
+                HStack {
+                    if focusedAccount != nil {
+                        // Matches the real button's width, so the net worth stays centered.
+                        doneButton
+                            .hidden()
+                            .accessibilityHidden(true)
+                    }
+
+                    Spacer(minLength: 0)
+
+                    if !amounts.isEmpty {
+                        Text("Net worth \(netWorth, format: currency)")
+                            .font(.subheadline)
+                            .bold()
+                            .privacySensitive()
+                    }
+
+                    Spacer(minLength: 0)
+
+                    if focusedAccount != nil {
+                        doneButton
+                    }
+                }
             }
 
             Button {
@@ -222,5 +237,15 @@ struct QuickStartView: View {
         .background(.bar)
         // It sits on the dark gradient in every appearance, so keep the bar dark too.
         .environment(\.colorScheme, .dark)
+    }
+
+    /// Hides the number pad, which has no return key.
+    ///
+    /// It lives in this bar, just above the keyboard, rather than in a keyboard toolbar: SwiftUI
+    /// sometimes dropped the keyboard toolbar for good when the keyboard opened again right after
+    /// closing, which left the number pad with no Done button.
+    private var doneButton: some View {
+        Button("Done") { focusedAccount = nil }
+            .buttonStyle(.glass)
     }
 }
