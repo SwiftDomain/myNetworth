@@ -38,6 +38,56 @@ extension View {
     }
 }
 
+// MARK: - Large Titles
+
+extension View {
+    /// Keeps the large navigation title light on a screen drawn on the dark gradient.
+    ///
+    /// On iOS 26 the large title is often drawn inside the screen's scroll view instead of the
+    /// navigation bar, out of reach of `toolbarColorScheme(.dark, for: .navigationBar)`, so it
+    /// turned black in light mode. Apply this to the content of the screen's `ScrollView`: it gives
+    /// that scroll view the dark style, and its content the app's own style back, so menus, sheets
+    /// and pushed screens still follow the appearance setting.
+    func lightLargeTitle() -> some View {
+        background(LargeTitleStyler())
+    }
+}
+
+/// Gives the UIKit scroll view it sits in the dark style, and the content inside it the app's style.
+private struct LargeTitleStyler: UIViewRepresentable {
+    func makeUIView(context: Context) -> StylerView {
+        StylerView()
+    }
+
+    func updateUIView(_ uiView: StylerView, context: Context) {
+        uiView.contentStyle = UIUserInterfaceStyle(context.environment.colorScheme)
+    }
+
+    final class StylerView: UIView {
+        var contentStyle = UIUserInterfaceStyle.unspecified {
+            didSet { applyStyles() }
+        }
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            applyStyles()
+        }
+
+        private func applyStyles() {
+            // Walk up to the scroll view, keeping hold of its child that holds the content.
+            var content: UIView = self
+            while let parent = content.superview {
+                if let scrollView = parent as? UIScrollView {
+                    scrollView.overrideUserInterfaceStyle = .dark
+                    content.overrideUserInterfaceStyle = contentStyle
+                    return
+                }
+                content = parent
+            }
+        }
+    }
+}
+
 // MARK: - Main Tab View
 
 enum AppTab: Hashable {
@@ -160,6 +210,7 @@ struct PlanTab: View {
                         }
                     }
                     .padding()
+                    .lightLargeTitle()
                 }
             }
             .navigationTitle("Plan")
