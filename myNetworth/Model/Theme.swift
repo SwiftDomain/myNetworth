@@ -25,6 +25,8 @@ enum Theme {
     static let link = Color(red: 0.45, green: 0.75, blue: 1.0)
     static let textPrimary = Color.white
     static let textSecondary = Color.white.opacity(0.7)
+    /// Placeholder text on the dark cards: the system's dark-appearance placeholder color, in every appearance.
+    static let placeholder = Color(UIColor.placeholderText.resolvedColor(with: UITraitCollection(userInterfaceStyle: .dark)))
     static let cardBackground = Color.white.opacity(0.1)
     static let cardBorder = Color.blue.opacity(0.3)
     static let subtleBackground = Color.white.opacity(0.05)

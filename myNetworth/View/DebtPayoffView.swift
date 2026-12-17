@@ -161,7 +161,7 @@ struct DebtPayoffView: View {
                 .font(.caption)
                 .foregroundStyle(Theme.textSecondary)
 
-            TextField("0", text: $extraText)
+            TextField("Extra payment", text: $extraText, prompt: Text("0").foregroundStyle(Theme.placeholder))
                 .keyboardType(.numberPad)
                 .font(.title2.bold())
                 .foregroundStyle(Theme.textPrimary)
