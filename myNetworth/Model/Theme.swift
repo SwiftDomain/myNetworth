@@ -30,4 +30,10 @@ enum Theme {
     static let cardBackground = Color.white.opacity(0.1)
     static let cardBorder = Color.blue.opacity(0.3)
     static let subtleBackground = Color.white.opacity(0.05)
+
+    // XYROX's brand colors, for its mark in the house ad (XyroxAd.swift) and nowhere else. These are
+    // XYROX's dark-appearance values, used in both appearances: this app's surfaces are dark navy in
+    // light mode too, where XYROX's light ink (#0E1116) and blue (#0F62FE) fall under 2.5:1.
+    static let xyroxInk = Color(red: 0xF5 / 255, green: 0xF6 / 255, blue: 0xF8 / 255)   // #F5F6F8
+    static let xyroxBlue = Color(red: 0x78 / 255, green: 0xA9 / 255, blue: 0xFF / 255)  // #78A9FF
 }

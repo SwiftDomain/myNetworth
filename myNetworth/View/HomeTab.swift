@@ -70,6 +70,8 @@ struct HomeTab: View {
                         if let summary {
                             WhatChangedCard(viewModel: viewModel, year: summary.year)
                         }
+
+                        XyroxAdCard()
                     }
                     .padding()
                     .lightLargeTitle()

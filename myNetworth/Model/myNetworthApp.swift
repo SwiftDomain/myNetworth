@@ -13,8 +13,15 @@ import UserNotifications
 struct myNetworthApp: App {
 
     private let modelContainer: ModelContainer
+    /// The XYROX splash, on every launch but the first.
+    @State private var showLaunchAd: Bool
 
     init() {
+        _showLaunchAd = State(initialValue: XyroxAd.showsAtLaunch(
+            hasLaunchedBefore: XyroxAd.recordLaunch(),
+            skipRequested: Self.launchAdSkipRequested
+        ))
+
         // Set before launch finishes, so tapping the monthly reminder to open the app is handled.
         UNUserNotificationCenter.current().delegate = NotificationDelegate.shared
         SharedStore.moveSettingsToSharedDefaults()
@@ -56,7 +63,28 @@ struct myNetworthApp: App {
     var body: some Scene {
         WindowGroup {
             HomePage()
+                .overlay {
+                    if showLaunchAd {
+                        XyroxLaunchAd(onFinish: hideLaunchAd)
+                            .transition(.opacity)
+                    }
+                }
         }
         .modelContainer(modelContainer)
+    }
+
+    private func hideLaunchAd() {
+        withAnimation(.easeOut(duration: 0.3)) {
+            showLaunchAd = false
+        }
+    }
+
+    /// The `-skipLaunchAd YES` launch argument, for screenshots. Release builds ignore it.
+    private static var launchAdSkipRequested: Bool {
+        #if DEBUG
+        UserDefaults.standard.bool(forKey: "skipLaunchAd")
+        #else
+        false
+        #endif
     }
 }
