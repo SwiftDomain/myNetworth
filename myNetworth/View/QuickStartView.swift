@@ -174,7 +174,7 @@ struct QuickStartView: View {
 
                     Spacer()
 
-                    TextField("Amount", text: amountText(for: account))
+                    TextField("Amount", text: amountText(for: account), prompt: Text("Amount").foregroundStyle(Theme.placeholder))
                         .keyboardType(.numberPad)
                         .multilineTextAlignment(.trailing)
                         .foregroundStyle(Theme.textPrimary)
