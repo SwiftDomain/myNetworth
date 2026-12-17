@@ -220,5 +220,7 @@ struct QuickStartView: View {
         }
         .padding()
         .background(.bar)
+        // It sits on the dark gradient in every appearance, so keep the bar dark too.
+        .environment(\.colorScheme, .dark)
     }
 }

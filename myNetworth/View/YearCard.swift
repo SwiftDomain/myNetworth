@@ -162,6 +162,8 @@ struct YearDetailView: View {
             .padding(.horizontal)
             .padding(.vertical, 8)
             .background(.bar)
+            // Dark in every appearance, like the screen below it and the light status bar above it.
+            .environment(\.colorScheme, .dark)
         }
         .navigationTitle("\(year, format: .number.grouping(.never))")
         .navigationBarTitleDisplayMode(.inline)
