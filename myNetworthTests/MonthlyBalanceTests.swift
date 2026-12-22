@@ -28,7 +28,7 @@ struct MonthlyBalanceTests {
         #expect(year.assets == 6_000)
         #expect(year.liabilities == 1_200)
         #expect(year.netWorth == 4_800)
-        #expect(year.assetCategoryTotal[.cash] == 6_000)
+        #expect(year.assetCategoryTotal["Cash"] == 6_000)
         #expect(viewModel.getCategoryData(for: .asset, year: 2025).map(\.1) == [6_000])
     }
 

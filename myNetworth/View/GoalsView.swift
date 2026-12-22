@@ -43,7 +43,7 @@ struct GoalsListView: View {
             .foregroundStyle(.blue)
         }
         .sheet(isPresented: $showingAddSheet) {
-            AddGoalView(viewModel: viewModel)
+            GoalEditor(viewModel: viewModel)
         }
     }
 }
@@ -53,6 +53,7 @@ struct GoalsListView: View {
 struct GoalCard: View {
     var viewModel: NetWorthViewModel
     let goal: Goal
+    @State private var showingEditor = false
     @State private var showingDeleteConfirmation = false
 
     private var progress: Double {
@@ -67,7 +68,7 @@ struct GoalCard: View {
                         .font(.headline)
                         .foregroundStyle(Theme.textPrimary)
 
-                    Text(goal.goalType.capitalized)
+                    Text(goal.typeName)
                         .font(.caption)
                         .foregroundStyle(Theme.textSecondary)
                 }
@@ -80,11 +81,20 @@ struct GoalCard: View {
                         .foregroundStyle(.green)
                 }
 
-                Button("Delete", systemImage: "trash", role: .destructive) {
+                Button("Edit \(goal.title)", systemImage: "pencil") {
+                    showingEditor = true
+                }
+                .labelStyle(.iconOnly)
+                .font(.title2)
+                .foregroundStyle(Theme.link)
+                .frame(minWidth: 44, minHeight: 44)
+
+                Button("Delete \(goal.title)", systemImage: "trash", role: .destructive) {
                     showingDeleteConfirmation = true
                 }
                 .labelStyle(.iconOnly)
                 .foregroundStyle(.red.opacity(0.8))
+                .frame(minHeight: 44)
             }
 
             HStack {
@@ -95,7 +105,7 @@ struct GoalCard: View {
                     .font(.subheadline)
                     .bold()
                     .foregroundStyle(Theme.textPrimary)
-                    .privacySensitive()
+                    .privateAmount()
 
                 Spacer()
 
@@ -110,7 +120,7 @@ struct GoalCard: View {
             ProgressView(value: min(max(progress, 0), 1))
                 .tint(progress >= 1 ? .green : .blue)
 
-            Text("\(Int(progress * 100))% complete")
+            Text("\(GoalCoach.percent(progress))% complete")
                 .font(.caption)
                 .foregroundStyle(Theme.textSecondary)
 
@@ -119,6 +129,11 @@ struct GoalCard: View {
         .padding()
         .background(Theme.cardBackground)
         .clipShape(.rect(cornerRadius: 12))
+        .contentShape(.rect)
+        .onTapGesture { showingEditor = true }
+        .sheet(isPresented: $showingEditor) {
+            GoalEditor(viewModel: viewModel, goal: goal)
+        }
         .confirmationDialog(
             "Delete \(goal.title)?",
             isPresented: $showingDeleteConfirmation,
@@ -129,76 +144,6 @@ struct GoalCard: View {
             }
         } message: {
             Text("This can't be undone.")
-        }
-    }
-}
-
-// MARK: - Add Goal View
-
-struct AddGoalView: View {
-    var viewModel: NetWorthViewModel
-    @Environment(\.dismiss) private var dismiss
-
-    @State private var title = ""
-    @State private var targetAmount = 0
-    @State private var targetDate = Date.now.addingTimeInterval(365 * 24 * 60 * 60)
-    @State private var hasTargetDate = true
-    @State private var goalType = "netWorth"
-
-    var body: some View {
-        NavigationStack {
-            Form {
-                Section {
-                    TextField("Title (e.g. 'Reach $500K')", text: $title)
-
-                    TextField("Target Amount", value: $targetAmount, format: .number)
-                        .keyboardType(.numberPad)
-
-                    Toggle("Target Date", isOn: $hasTargetDate)
-
-                    if hasTargetDate {
-                        DatePicker("Date", selection: $targetDate, displayedComponents: .date)
-                    }
-
-                    Picker("Goal Type", selection: $goalType) {
-                        Text("Net Worth").tag("netWorth")
-                        Text("Total Assets").tag("asset")
-                        Text("Total Liabilities").tag("liability")
-                    }
-                } header: {
-                    Text("Goal Details")
-                } footer: {
-                    VStack(alignment: .leading, spacing: 6) {
-                        if goalType == "liability" {
-                            Text("Progress counts down from your debt today to the target amount. Enter 0 to aim for debt-free.")
-                        }
-                        if !hasTargetDate {
-                            Text("Without a date, the goal shows when you'd reach it at your current pace.")
-                        }
-                    }
-                }
-            }
-            .navigationTitle("New Goal")
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") {
-                        let goal = Goal(
-                            title: title,
-                            targetAmount: targetAmount,
-                            targetDate: hasTargetDate ? targetDate : .distantFuture,
-                            goalType: goalType
-                        )
-                        goal.hasTargetDate = hasTargetDate
-                        viewModel.addGoal(goal)
-                        dismiss()
-                    }
-                    // A debt goal of 0 means debt-free; other goals need a positive target.
-                    .disabled(title.isEmpty || (targetAmount <= 0 && goalType != "liability"))
-                }
-            }
         }
     }
 }
@@ -242,13 +187,13 @@ struct GoalPaceLabel: View {
             Text("On track · around \(projected, format: monthYear)")
         case .behind(let perMonth):
             Text("Behind · \(isDebtGoal ? "pay down" : "save") \(perMonth, format: currency) a month to make \(goal.targetDate, format: monthYear)")
-                .privacySensitive()
+                .privateAmount()
         case .needs(let perMonth):
             Text("\(isDebtGoal ? "Pay down" : "Save") \(perMonth, format: currency) a month to reach it by \(goal.targetDate, format: monthYear)")
-                .privacySensitive()
+                .privateAmount()
         case .overdue(let remaining):
             Text("Target date passed · \(remaining, format: currency) to go")
-                .privacySensitive()
+                .privateAmount()
         case .noDate(let projected?):
             Text("No target date · at your pace, around \(projected, format: monthYear)")
         case .noDate(nil):
@@ -327,7 +272,7 @@ struct GoalCelebrationView: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
-                    .privacySensitive()
+                    .privateAmount()
 
                 Button(action: onDismiss) {
                     Text("Nice!")

@@ -95,12 +95,12 @@ struct DebtPayoffView: View {
                 .font(.title)
                 .bold()
                 .foregroundStyle(Theme.negativeAmount)
-                .privacySensitive()
+                .privateAmount()
 
             Text("\(debts.count) of \(viewModel.currentDebts.count) debts · \(minimums, format: currency) a month in minimums")
                 .font(.subheadline)
                 .foregroundStyle(Theme.textSecondary)
-                .privacySensitive()
+                .privateAmount()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
@@ -173,7 +173,7 @@ struct DebtPayoffView: View {
                 Text("\(extraPayment, format: currency) a month")
                     .font(.caption)
                     .foregroundStyle(Theme.textSecondary)
-                    .privacySensitive()
+                    .privateAmount()
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -248,7 +248,7 @@ struct DebtPayoffView: View {
                         .font(.subheadline)
                         .bold()
                         .foregroundStyle(Theme.negativeAmount)
-                        .privacySensitive()
+                        .privateAmount()
 
                     if other.isPayable && savings > 0 {
                         Text("Saves \(savings, format: currency)")
@@ -259,7 +259,7 @@ struct DebtPayoffView: View {
                             .padding(.vertical, 4)
                             .background(Theme.positiveAmount.opacity(0.2))
                             .clipShape(.rect(cornerRadius: 6))
-                            .privacySensitive()
+                            .privateAmount()
                     }
                 } else {
                     Text("Not paid off within 50 years at these payments")
@@ -315,7 +315,7 @@ struct DebtPayoffView: View {
                             Text("Then \(nextName) gets \(nextPayment, format: currency) a month")
                                 .font(.caption)
                                 .foregroundStyle(Theme.textSecondary)
-                                .privacySensitive()
+                                .privateAmount()
                         }
                     }
 
@@ -356,7 +356,7 @@ struct DebtPayoffView: View {
                             Text(debt.amount, format: currency)
                                 .font(.subheadline)
                                 .foregroundStyle(Theme.negativeAmount)
-                                .privacySensitive()
+                                .privateAmount()
                         }
                         // Leaves room for the switch.
                         .padding(.trailing, 80)
@@ -400,7 +400,7 @@ struct DebtPayoffView: View {
                 Text("\(saved.annualRate, format: .number.precision(.fractionLength(0...2)))% APR · \(saved.minimumPayment, format: currency) minimum")
                     .font(.caption)
                     .foregroundStyle(Theme.textSecondary)
-                    .privacySensitive()
+                    .privateAmount()
 
                 Spacer(minLength: 8)
 
@@ -450,8 +450,13 @@ struct DebtTermsEditor: View {
     let debt: FinancialItem
     @Environment(\.dismiss) private var dismiss
 
+    private enum Field {
+        case rate, minimum
+    }
+
+    @FocusState private var focusedField: Field?
     @State private var rateText: String
-    @State private var minimumText: String
+    @State private var minimum: TypedAmount
     @State private var isIncluded: Bool
 
     init(viewModel: NetWorthViewModel, debt: FinancialItem) {
@@ -459,7 +464,7 @@ struct DebtTermsEditor: View {
         self.debt = debt
         let saved = viewModel.terms(for: debt)
         _rateText = State(initialValue: saved.map { $0.annualRate > 0 ? $0.annualRate.formatted() : "" } ?? "")
-        _minimumText = State(initialValue: saved.map { $0.minimumPayment > 0 ? String($0.minimumPayment) : "" } ?? "")
+        _minimum = State(initialValue: TypedAmount(saved?.minimumPayment, hidesZero: true))
         _isIncluded = State(initialValue: viewModel.isIncludedInPlan(debt))
     }
 
@@ -469,14 +474,9 @@ struct DebtTermsEditor: View {
         return try? Double(rateText, format: .number)
     }
 
-    private var minimum: Int? {
-        if minimumText.isEmpty { return 0 }
-        return try? Int(minimumText, format: .number)
-    }
-
     private var isValid: Bool {
-        guard let rate, let minimum else { return false }
-        return (0...100).contains(rate) && minimum >= 0
+        guard let rate else { return false }
+        return (0...100).contains(rate)
     }
 
     var body: some View {
@@ -485,32 +485,44 @@ struct DebtTermsEditor: View {
                 Section {
                     LabeledContent("Balance") {
                         Text(debt.amount, format: .currency(code: viewModel.currencyCode).precision(.fractionLength(0)))
-                            .privacySensitive()
+                            .privateAmount()
                     }
                     LabeledContent("Category", value: debt.category)
                 }
 
                 Section {
-                    LabeledContent("Interest rate (APR)") {
-                        HStack(spacing: 4) {
-                            TextField("0", text: $rateText)
-                                .keyboardType(.decimalPad)
-                                .multilineTextAlignment(.trailing)
-                            Text("%")
-                        }
+                    FieldBoxRow(title: "Interest rate (APR)", isFocused: focusedField == .rate) {
+                        TextField("Interest rate (APR)", text: $rateText, prompt: Text("0"))
+                            .keyboardType(.decimalPad)
+                            .focused($focusedField, equals: .rate)
+                            .accessibilityLabel("Interest rate (APR)")
+                        Text("%")
                     }
+                    .onTapGesture { focusedField = .rate }
 
-                    LabeledContent("Minimum payment") {
-                        TextField("0", text: $minimumText)
-                            .keyboardType(.numberPad)
-                            .multilineTextAlignment(.trailing)
+                    FieldBoxRow(title: "Minimum payment", isFocused: focusedField == .minimum) {
+                        Text(NetWorthViewModel.currencySymbol(for: viewModel.currencyCode))
+                            .accessibilityHidden(true)
+                        AmountField(title: "Minimum payment", amount: $minimum)
+                            .focused($focusedField, equals: .minimum)
+                        // Takes up the same space as the rate's, so the two numbers line up.
+                        Text("%")
+                            .hidden()
                     }
+                    .onTapGesture { focusedField = .minimum }
                 } footer: {
-                    Text("Find these on your latest statement. They're saved for this debt and used in every year it appears.")
+                    Text("Tap a box to type. Find these on your latest statement. They're saved for this debt and used in every year it appears.")
                 }
 
                 Section {
                     Toggle("Include in payoff plan", isOn: $isIncluded)
+                }
+            }
+            .scrollDismissesKeyboard(.interactively)
+            .onAppear {
+                // Ready to type when there's no rate yet.
+                if rateText.isEmpty {
+                    focusedField = .rate
                 }
             }
             .navigationTitle(debt.name)
@@ -524,7 +536,7 @@ struct DebtTermsEditor: View {
                         viewModel.updateTerms(
                             for: debt,
                             annualRate: rate ?? 0,
-                            minimumPayment: minimum ?? 0,
+                            minimumPayment: minimum.value ?? 0,
                             isIncluded: isIncluded
                         )
                         dismiss()

@@ -8,9 +8,8 @@
 import SwiftUI
 import SwiftData
 
-// MARK: - Liabilities View
-
-struct LiabilitiesView: View {
+/// A year's debts, for a screen that scrolls.
+struct LiabilitiesContent: View {
 
     var viewModel: NetWorthViewModel
     let year: Int
@@ -20,44 +19,36 @@ struct LiabilitiesView: View {
     }
 
     var body: some View {
-        ZStack {
-            Background(bgColor1: Theme.liabilityGradient1, bgColor2: Theme.liabilityGradient2)
-
-            ScrollView {
-                VStack(spacing: 16) {
-                    if yearLiabilities.isEmpty {
-                        EmptyStateView(
-                            icon: "creditcard",
-                            message: "No liabilities yet",
-                            subMessage: "Add your debts for \(year)"
-                        )
-                        .padding(.top, 100)
-                    } else {
-                        ForEach(yearLiabilities) { liability in
-                            FinancialItemCard(
-                                viewModel: viewModel,
-                                item: liability,
-                                type: .liability,
-                                onDelete: { viewModel.deleteLiability(liability) }
-                            )
-                        }
-
-                        CategoryChartView(
-                            data: viewModel.getCategoryData(for: .liability, year: year),
-                            title: "Liabilities by Category",
-                            color: .red
-                        )
-                    }
+        VStack(spacing: 16) {
+            if yearLiabilities.isEmpty {
+                EmptyStateView(
+                    icon: "creditcard",
+                    message: "No liabilities yet",
+                    subMessage: "Add your debts for \(year)"
+                )
+                .padding(.top, 100)
+            } else {
+                ForEach(yearLiabilities) { liability in
+                    FinancialItemCard(
+                        viewModel: viewModel,
+                        item: liability,
+                        type: .liability,
+                        onDelete: { viewModel.deleteLiability(liability) }
+                    )
                 }
-                .padding()
+
+                CategoryChartView(
+                    data: viewModel.getCategoryData(for: .liability, year: year),
+                    title: "Liabilities by Category",
+                    color: .red
+                )
             }
         }
-        .searchable(text: Bindable(viewModel).searchText, prompt: "Search liabilities")
     }
 }
 
 #Preview {
-    LiabilitiesView(
+    LiabilitiesContent(
         viewModel: NetWorthViewModel(modelContext: try! ModelContainer(
             for: FinancialItem.self, TrackedYear.self, UserSettings.self,
             Goal.self, RecurringItem.self, Milestone.self, CustomCategory.self,
@@ -65,4 +56,6 @@ struct LiabilitiesView: View {
         ).mainContext),
         year: 2025
     )
+    .padding()
+    .background(Color.black)
 }

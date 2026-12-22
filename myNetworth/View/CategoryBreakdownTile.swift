@@ -14,24 +14,14 @@ struct CategoryBreakdownTile: View {
     let yearData: YearlyData
     let type: ItemType
     var currencyCode: String = "USD"
+    /// The color for a category name.
+    let color: (String) -> Color
 
-    private var categories: [(String, Int, Color)] {
-        switch type {
-        case .asset:
-            return yearData.assetCategoryTotal
-                .filter { $0.value > 0 }
-                .sorted { $0.value > $1.value }
-                .map { key, value in
-                    (key.rawValue, value, key.assetColor)
-                }
-        case .liability:
-            return yearData.liabilityCategoryTotal
-                .filter { $0.value > 0 }
-                .sorted { $0.value > $1.value }
-                .map { key, value in
-                    (key.rawValue, value, key.liabilityColor)
-                }
-        }
+    private var categories: [(name: String, amount: Int)] {
+        let totals = type == .asset ? yearData.assetCategoryTotal : yearData.liabilityCategoryTotal
+        return totals
+            .sorted { ($1.value, $0.key) < ($0.value, $1.key) }
+            .map { (name: $0.key, amount: $0.value) }
     }
 
     private var title: String {
@@ -56,12 +46,12 @@ struct CategoryBreakdownTile: View {
                     .padding(.vertical, 20)
             } else {
                 VStack(spacing: 12) {
-                    ForEach(categories, id: \.0) { category, amount, color in
+                    ForEach(categories, id: \.name) { category in
                         CategoryRow(
-                            name: category,
-                            amount: amount,
+                            name: category.name,
+                            amount: category.amount,
                             total: total,
-                            color: color,
+                            color: color(category.name),
                             currencyCode: currencyCode
                         )
                     }
@@ -108,7 +98,7 @@ struct CategoryRow: View {
                         .font(.subheadline)
                         .fontWeight(.semibold)
                         .foregroundStyle(Theme.textPrimary)
-                        .privacySensitive()
+                        .privateAmount()
 
                     Text("\(Int(percentage * 100))%")
                         .font(.caption2)

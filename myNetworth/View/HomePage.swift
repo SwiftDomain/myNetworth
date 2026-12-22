@@ -170,13 +170,13 @@ struct GoalPreviewCard: View {
                     Text(goal.targetAmount, format: .currency(code: viewModel.currencyCode).precision(.fractionLength(0)))
                         .font(.subheadline)
                         .foregroundStyle(Theme.textSecondary)
-                        .privacySensitive()
+                        .privateAmount()
                 }
 
                 ProgressView(value: min(max(progress, 0), 1))
                     .tint(progress >= 1 ? .green : .blue)
 
-                Text("\(Int(progress * 100))% complete")
+                Text("\(GoalCoach.percent(progress))% complete")
                     .font(.caption)
                     .foregroundStyle(Theme.textSecondary)
 
@@ -404,7 +404,7 @@ struct CategoryChartView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text(title)
                 .font(.headline)
-                .foregroundStyle(.primary)
+                .foregroundStyle(Theme.textPrimary)
                 .padding()
 
             if !data.isEmpty {
@@ -417,6 +417,9 @@ struct CategoryChartView: View {
                     .foregroundStyle(by: .value("Category", item.0))
                 }
                 .scaledToFit()
+                .privateChart()
+                // The card is dark in every appearance, so keep the chart's legend light.
+                .environment(\.colorScheme, .dark)
             }
         }
         .padding()

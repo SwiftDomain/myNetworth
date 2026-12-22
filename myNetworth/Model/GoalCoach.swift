@@ -103,6 +103,12 @@ extension GoalCoach {
         }
     }
 
+    /// Progress as a whole percentage, for display.
+    static func percent(_ progress: Double) -> Int {
+        // Rounded down, so 100% always means reached. The small extra keeps 0.58 from being 57%.
+        Int(progress * 100 + 1e-6)
+    }
+
     /// How far along a goal is against the latest year's totals, from 0 (not started) to 1
     /// (reached).
     static func progress(of goal: Goal, current: YearTotals) -> Double {

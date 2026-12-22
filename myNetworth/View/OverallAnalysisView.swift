@@ -103,7 +103,7 @@ struct OverallAnalysisView: View {
                                             Text(data.assets, format: .currency(code: viewModel.currencyCode).precision(.fractionLength(0)))
                                                 .font(.subheadline)
                                                 .foregroundStyle(Theme.positiveAmount)
-                                                .privacySensitive()
+                                                .privateAmount()
                                         }
 
                                         Spacer()
@@ -115,7 +115,7 @@ struct OverallAnalysisView: View {
                                             Text(data.liabilities, format: .currency(code: viewModel.currencyCode).precision(.fractionLength(0)))
                                                 .font(.subheadline)
                                                 .foregroundStyle(Theme.negativeAmount)
-                                                .privacySensitive()
+                                                .privateAmount()
                                         }
 
                                         Spacer()
@@ -128,7 +128,7 @@ struct OverallAnalysisView: View {
                                                 .font(.subheadline)
                                                 .bold()
                                                 .foregroundStyle(.blue)
-                                                .privacySensitive()
+                                                .privateAmount()
                                         }
                                     }
                                 }
@@ -274,7 +274,7 @@ struct NetWorthChartView: View {
                             .foregroundStyle(Theme.textPrimary)
                             .lineLimit(1)
                             .minimumScaleFactor(0.7)
-                            .privacySensitive()
+                            .privateAmount()
                         Text(String(projection.baseYear + years))
                             .font(.caption2)
                             .foregroundStyle(Theme.textSecondary)
@@ -287,7 +287,7 @@ struct NetWorthChartView: View {
             Text("If your net worth keeps \(change >= 0 ? "growing" : "falling") by \(abs(change), format: currency) a year, your average since \(String(projection.firstYear)).")
                 .font(.caption)
                 .foregroundStyle(Theme.textSecondary)
-                .privacySensitive()
+                .privateAmount()
         }
     }
 }

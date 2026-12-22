@@ -46,6 +46,13 @@ jobs:
           echo "Using simulator $udid"
           echo "udid=$udid" >> "$GITHUB_OUTPUT"
 
+      # A new simulator doesn't produce VoiceOver text until this is on, and the Hide Amounts
+      # tests read it.
+      - name: Turn on accessibility in the simulator
+        run: |
+          xcrun simctl bootstatus "${{ steps.simulator.outputs.udid }}" -b
+          xcrun simctl spawn "${{ steps.simulator.outputs.udid }}" defaults write com.apple.Accessibility ApplicationAccessibilityEnabled -bool true
+
       - name: Build and run tests
         run: |
           set -o pipefail

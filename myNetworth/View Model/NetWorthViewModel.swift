@@ -21,8 +21,17 @@ class NetWorthViewModel {
 
     private func didMutate() {
         updateAchievedGoals()
+        save()
         refreshToken += 1
         WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    /// Saves right away. SwiftData's own saving can come much later, and whatever it hasn't
+    /// saved is lost if the app is force-quit. Saving only when something changed also keeps
+    /// `refreshFromStore`, which runs after every save, from setting off another one.
+    private func save() {
+        guard modelContext.hasChanges else { return }
+        try? modelContext.save()
     }
 
     init(modelContext: ModelContext) {
@@ -32,6 +41,7 @@ class NetWorthViewModel {
         removeSyncDuplicates()
         backfillDebtGoalStarts()
         updateAchievedGoals()
+        save()
     }
 
     // MARK: - iCloud Sync
@@ -105,6 +115,17 @@ class NetWorthViewModel {
         // A year added on two devices is listed once, even before the duplicate is removed.
         var seen = Set<Int>()
         return ((try? modelContext.fetch(descriptor)) ?? []).map(\.year).filter { seen.insert($0).inserted }
+    }
+
+    /// The year the Year tab shows: the chosen one, or the latest that isn't in the future if none
+    /// is chosen or it's been deleted since. With only planned years, that's the earliest of them.
+    func shownYear(selected: Int?) -> Int? {
+        let years = years
+        if let selected, years.contains(selected) { return selected }
+
+        // `years` is sorted newest first.
+        let thisYear = Calendar.current.component(.year, from: .now)
+        return years.first { $0 <= thisYear } ?? years.last
     }
 
     /// The year the debt planner reads debts from: the latest year, not in the future, that
@@ -200,12 +221,27 @@ class NetWorthViewModel {
         return newSettings
     }
 
+    /// "$", "€" and so on, as the user's region writes it.
+    static func currencySymbol(for currencyCode: String) -> String {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .currency
+        formatter.currencyCode = currencyCode
+        return formatter.currencySymbol
+    }
+
     var currencyCode: String {
         settings.currencyCode
     }
 
+    /// Call after changing `settings`. Widgets show amounts in its currency, so they reload too.
+    func saveSettings() {
+        save()
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
     func updateCurrency(_ code: String) {
         settings.currencyCode = code
+        saveSettings()
     }
 
     // MARK: - Yearly Data
@@ -227,34 +263,19 @@ class NetWorthViewModel {
         let totalAssets = yearAssets.reduce(0) { $0 + $1.amount }
         let totalLiabilities = yearLiabilities.reduce(0) { $0 + $1.amount }
 
-        var assetCategories: [AssetCategories: Int] = [:]
-        for category in AssetCategories.allCases {
-            let total = yearAssets
-                .filter { $0.category == category.rawValue }
-                .reduce(0) { $0 + $1.amount }
-            if total > 0 {
-                assetCategories[category] = total
-            }
-        }
-
-        var liabilityCategories: [LiabilityCategories: Int] = [:]
-        for category in LiabilityCategories.allCases {
-            let total = yearLiabilities
-                .filter { $0.category == category.rawValue }
-                .reduce(0) { $0 + $1.amount }
-            if total > 0 {
-                liabilityCategories[category] = total
-            }
-        }
-
         return YearlyData(
             year: year,
             assets: totalAssets,
             liabilities: totalLiabilities,
             netWorth: totalAssets - totalLiabilities,
-            assetCategoryTotal: assetCategories,
-            liabilityCategoryTotal: liabilityCategories
+            assetCategoryTotal: categoryTotals(of: yearAssets),
+            liabilityCategoryTotal: categoryTotals(of: yearLiabilities)
         )
+    }
+
+    /// Totals by category name, leaving out categories that add up to nothing.
+    private func categoryTotals(of items: [FinancialItem]) -> [String: Int] {
+        Dictionary(items.map { ($0.category, $0.amount) }, uniquingKeysWith: +).filter { $0.value > 0 }
     }
 
     // MARK: - Monthly Data
@@ -454,6 +475,32 @@ class NetWorthViewModel {
         didMutate()
     }
 
+    func updateGoal(_ goal: Goal, title: String, targetAmount: Int, targetDate: Date?, goalType: String) {
+        let isTypeChanged = goalType != goal.goalType
+        let isTargetChanged = isTypeChanged || targetAmount != goal.targetAmount
+
+        goal.title = title
+        goal.targetAmount = targetAmount
+        goal.targetDate = targetDate ?? .distantFuture
+        goal.hasTargetDate = targetDate != nil
+        goal.goalType = goalType
+        if isTypeChanged {
+            goal.startAmount = goalType == "liability" ? latestYearWithData.map { getYearData(for: $0).liabilities } : nil
+        }
+
+        // Only a new target changes whether a goal is reached: a reached goal stays reached even
+        // if the numbers drop later. As when adding one, a goal that's already met isn't celebrated.
+        if isTargetChanged {
+            let isMet = goalProgress(for: goal) >= 1
+            if isMet != goal.isAchieved {
+                goal.isAchieved = isMet
+                goal.achievedDate = isMet ? .now : nil
+                goal.isCelebrated = isMet
+            }
+        }
+        didMutate()
+    }
+
     /// Marks goals reached once their progress hits 100%. A reached goal stays reached even
     /// if the numbers drop later.
     private func updateAchievedGoals() {
@@ -470,6 +517,7 @@ class NetWorthViewModel {
 
     func markCelebrated(_ goal: Goal) {
         goal.isCelebrated = true
+        save()
     }
 
     /// How a goal is pacing toward its target date, judged from the last few years with
@@ -493,6 +541,21 @@ class NetWorthViewModel {
     /// The goal Home features: the unreached goal with the nearest target date.
     var featuredGoal: Goal? {
         GoalCoach.featuredGoal(in: goals)
+    }
+
+    /// The featured goal's forecast for What if. Nil for a debt goal, which saving more doesn't
+    /// pay down, and with fewer than two years of data.
+    var featuredGoalForecast: GoalForecast? {
+        guard let goal = featuredGoal, goal.goalType != "liability" else { return nil }
+        let history = goalHistory
+        guard let first = history.first, let last = history.last, first.year < last.year else { return nil }
+        let current = GoalCoach.measure(goal, in: last)
+        let change = Double(current - GoalCoach.measure(goal, in: first))
+        return GoalForecast(
+            current: current,
+            target: goal.targetAmount,
+            averageChangePerMonth: change / Double((last.year - first.year) * 12)
+        )
     }
 
     func deleteGoal(_ goal: Goal) {
@@ -580,17 +643,75 @@ class NetWorthViewModel {
         didMutate()
     }
 
-    func allCategoryNames(for type: ItemType) -> [String] {
-        let builtIn: [String]
-        if type == .asset {
-            builtIn = AssetCategories.allCases.map(\.rawValue)
-        } else {
-            builtIn = LiabilityCategories.allCases.map(\.rawValue)
+    /// Changes a custom category. Items and debt terms refer to a category by its name, so a new
+    /// name is copied to them. The type stays as it is while items use the category.
+    func updateCustomCategory(_ category: CustomCategory, name: String, itemType: ItemType, colorHex: String) {
+        let newName = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let items = items(in: category)
+
+        if items.isEmpty {
+            category.itemType = itemType.rawValue
+        } else if newName != category.name {
+            if category.itemType == ItemType.liability.rawValue {
+                renameDebtTerms(of: Set(items.map(\.name)), from: category.name, to: newName)
+            }
+            for item in items {
+                item.category = newName
+            }
         }
+        category.name = newName
+        category.colorHex = colorHex
+        didMutate()
+    }
+
+    private func renameDebtTerms(of debtNames: Set<String>, from oldCategory: String, to newCategory: String) {
+        let terms = debtTerms.filter { debtNames.contains($0.name) }
+        for saved in terms where saved.category == oldCategory {
+            // Terms left over from an earlier category with the new name would hide these.
+            for leftover in terms where leftover.name == saved.name && leftover.category == newCategory {
+                modelContext.delete(leftover)
+            }
+            saved.category = newCategory
+        }
+    }
+
+    /// The items that use a custom category, in every year. None if a built-in category has the
+    /// same name, since the items belong to that one.
+    func items(in category: CustomCategory) -> [FinancialItem] {
+        guard let type = ItemType(rawValue: category.itemType),
+              !builtInCategoryNames(for: type).contains(category.name) else { return [] }
+        return (type == .asset ? assets : liabilities).filter { $0.category == category.name }
+    }
+
+    /// The category that already has this name, ignoring case, or nil if the name is free.
+    func existingCategoryName(matching name: String, type: ItemType, excluding category: CustomCategory? = nil) -> String? {
+        let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let custom = customCategories.filter { $0 !== category && $0.itemType == type.rawValue }.map(\.name)
+        return (builtInCategoryNames(for: type) + custom).first {
+            $0.localizedCaseInsensitiveCompare(name) == .orderedSame
+        }
+    }
+
+    /// The color for a category in a chart or list. Gray for a custom category that's been deleted.
+    func color(forCategory name: String, type: ItemType) -> Color {
+        let builtIn = type == .asset
+            ? AssetCategories(rawValue: name)?.assetColor
+            : LiabilityCategories(rawValue: name)?.liabilityColor
+        if let builtIn { return builtIn }
+
+        let custom = customCategories.first { $0.name == name && $0.itemType == type.rawValue }
+        return custom.flatMap { Color(hex: $0.colorHex) } ?? .gray
+    }
+
+    private func builtInCategoryNames(for type: ItemType) -> [String] {
+        type == .asset ? AssetCategories.allCases.map(\.rawValue) : LiabilityCategories.allCases.map(\.rawValue)
+    }
+
+    func allCategoryNames(for type: ItemType) -> [String] {
         let custom = customCategories
             .filter { $0.itemType == type.rawValue }
             .map(\.name)
-        return builtIn + custom
+        return builtInCategoryNames(for: type) + custom
     }
 
     // MARK: - Insights
@@ -625,6 +746,32 @@ class NetWorthViewModel {
             trend: yearsWithData.filter { $0 <= year }.sorted().map { getYearData(for: $0) },
             lastUpdated: latestEntries(in: year).map(\.updatedAt).max()
         )
+    }
+
+    /// Net worth for every year with data, then the years ahead: the future years the user has
+    /// filled in or, without any, estimates. Nil when no year has data.
+    var netWorthTimeline: NetWorthTimeline? {
+        let recordedYears = yearsWithData.sorted()
+        guard let currentYear = latestYearWithData ?? recordedYears.first else { return nil }
+        let thisYear = Calendar.current.component(.year, from: .now)
+
+        var entries = recordedYears.map { year in
+            NetWorthTimeline.Entry(
+                year: year,
+                netWorth: getYearData(for: year).netWorth,
+                kind: year <= thisYear ? .recorded : .planned
+            )
+        }
+        if entries.last?.kind == .recorded, let projection = netWorthProjection {
+            entries += (1...NetWorthTimeline.estimatedYears).map { yearsAhead in
+                NetWorthTimeline.Entry(
+                    year: projection.baseYear + yearsAhead,
+                    netWorth: projection.netWorth(inYears: yearsAhead),
+                    kind: .estimated
+                )
+            }
+        }
+        return NetWorthTimeline(entries: entries, currentYear: currentYear)
     }
 
     /// The most useful thing to do next, or nil when everything is up to date. `strategy` is

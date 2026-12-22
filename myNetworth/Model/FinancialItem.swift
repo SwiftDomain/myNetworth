@@ -109,6 +109,15 @@ class Goal {
         self.targetDate = targetDate
         self.goalType = goalType
     }
+
+    /// What the goal counts, as the goal form names it.
+    var typeName: LocalizedStringResource {
+        switch goalType {
+        case "asset": "Total Assets"
+        case "liability": "Total Liabilities"
+        default: "Net Worth"
+        }
+    }
 }
 
 // MARK: - Recurring Item Model
@@ -248,8 +257,9 @@ struct YearlyData: Identifiable {
     var assets: Int
     var liabilities: Int
     var netWorth: Int
-    var assetCategoryTotal: [AssetCategories: Int]
-    var liabilityCategoryTotal: [LiabilityCategories: Int]
+    /// Totals by category name, custom categories included.
+    var assetCategoryTotal: [String: Int]
+    var liabilityCategoryTotal: [String: Int]
 }
 
 /// Balances as of the end of one month.

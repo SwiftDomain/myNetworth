@@ -145,6 +145,9 @@ struct SettingsView: View {
                     }
                 }
             }
+            .onChange(of: viewModel.settings.currencyCode) { viewModel.saveSettings() }
+            .onChange(of: viewModel.settings.colorScheme) { viewModel.saveSettings() }
+            .onChange(of: viewModel.settings.requireBiometricLock) { viewModel.saveSettings() }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .onChange(of: viewModel.years, initial: true) { _, years in
@@ -284,6 +287,7 @@ struct SettingsView: View {
 struct ManageCategoriesView: View {
     var viewModel: NetWorthViewModel
     @State private var showingAddSheet = false
+    @State private var editedCategory: CustomCategory?
 
     var body: some View {
         List {
@@ -306,24 +310,37 @@ struct ManageCategoriesView: View {
             }
 
             if !viewModel.customCategories.isEmpty {
-                Section("Custom Categories") {
+                Section {
                     ForEach(viewModel.customCategories) { cat in
-                        HStack {
-                            Circle()
-                                .fill(Color(hex: cat.colorHex) ?? .gray)
-                                .frame(width: 10, height: 10)
-                            Text(cat.name)
-                            Spacer()
-                            Text(cat.itemType.capitalized)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                        Button {
+                            editedCategory = cat
+                        } label: {
+                            HStack {
+                                Circle()
+                                    .fill(Color(hex: cat.colorHex) ?? .gray)
+                                    .frame(width: 10, height: 10)
+                                Text(cat.name)
+                                    .foregroundStyle(Color.primary)
+                                Spacer()
+                                Text(cat.itemType.capitalized)
+                                    .font(.caption)
+                                    .foregroundStyle(Color.secondary)
+                                Image(systemName: "pencil")
+                                    .foregroundStyle(.blue)
+                                    .accessibilityHidden(true)
+                            }
                         }
+                        .accessibilityHint("Edits the category")
                     }
                     .onDelete { indexSet in
                         for index in indexSet {
                             viewModel.deleteCustomCategory(viewModel.customCategories[index])
                         }
                     }
+                } header: {
+                    Text("Custom Categories")
+                } footer: {
+                    Text("Tap a category to change it. Swipe left to delete it.")
                 }
             }
         }
@@ -334,51 +351,10 @@ struct ManageCategoriesView: View {
             }
         }
         .sheet(isPresented: $showingAddSheet) {
-            AddCustomCategoryView(viewModel: viewModel)
+            CategoryEditor(viewModel: viewModel)
         }
-    }
-}
-
-// MARK: - Add Custom Category
-
-struct AddCustomCategoryView: View {
-    var viewModel: NetWorthViewModel
-    @Environment(\.dismiss) private var dismiss
-
-    @State private var name = ""
-    @State private var itemType: ItemType = .asset
-    @State private var selectedColor = Color.gray
-
-    var body: some View {
-        NavigationStack {
-            Form {
-                TextField("Category Name", text: $name)
-
-                Picker("Type", selection: $itemType) {
-                    Text("Asset").tag(ItemType.asset)
-                    Text("Liability").tag(ItemType.liability)
-                }
-
-                ColorPicker("Color", selection: $selectedColor)
-            }
-            .navigationTitle("New Category")
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") {
-                        let cat = CustomCategory(
-                            name: name,
-                            itemType: itemType.rawValue,
-                            colorHex: selectedColor.toHex() ?? "#808080"
-                        )
-                        viewModel.addCustomCategory(cat)
-                        dismiss()
-                    }
-                    .disabled(name.isEmpty)
-                }
-            }
+        .sheet(item: $editedCategory) { category in
+            CategoryEditor(viewModel: viewModel, category: category)
         }
     }
 }
@@ -438,7 +414,7 @@ struct PDFReportView: View {
                     .font(.headline)
                 ForEach(yearData.assetCategoryTotal.sorted(by: { $0.value > $1.value }), id: \.key) { category, amount in
                     HStack {
-                        Text(category.rawValue)
+                        Text(category)
                             .font(.subheadline)
                         Spacer()
                         Text(amount, format: .currency(code: currencyCode).precision(.fractionLength(0)))
@@ -452,7 +428,7 @@ struct PDFReportView: View {
                     .font(.headline)
                 ForEach(yearData.liabilityCategoryTotal.sorted(by: { $0.value > $1.value }), id: \.key) { category, amount in
                     HStack {
-                        Text(category.rawValue)
+                        Text(category)
                             .font(.subheadline)
                         Spacer()
                         Text(amount, format: .currency(code: currencyCode).precision(.fractionLength(0)))
@@ -493,13 +469,10 @@ extension Color {
     }
 
     func toHex() -> String? {
-        let resolved = UIColor(self)
-        guard let components = resolved.cgColor.components, components.count >= 3 else {
-            return nil
-        }
-        let r = Int(components[0] * 255)
-        let g = Int(components[1] * 255)
-        let b = Int(components[2] * 255)
-        return String(format: "#%02X%02X%02X", r, g, b)
+        var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0
+        guard UIColor(self).getRed(&red, green: &green, blue: &blue, alpha: nil) else { return nil }
+        // Wide-gamut colors can fall outside 0...1.
+        let parts = [red, green, blue].map { Int((min(max($0, 0), 1) * 255).rounded()) }
+        return String(format: "#%02X%02X%02X", parts[0], parts[1], parts[2])
     }
 }

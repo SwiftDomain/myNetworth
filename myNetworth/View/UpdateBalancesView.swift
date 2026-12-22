@@ -125,7 +125,7 @@ struct UpdateBalancesView: View {
                 Text("Last amount: \(item.amount, format: currency)")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                    .privacySensitive()
+                    .privateAmount()
 
                 TextField("New amount", text: $amountText)
                     .keyboardType(.numberPad)
@@ -194,12 +194,12 @@ struct UpdateBalancesView: View {
                         .foregroundStyle(.secondary)
                     Text(after, format: currency)
                         .font(.largeTitle.bold())
-                        .privacySensitive()
+                        .privateAmount()
                     if netWorthChange != 0 {
                         Text("\(netWorthChange > 0 ? "+" : "-")\(abs(netWorthChange), format: currency) from \(before, format: currency)")
                             .font(.subheadline)
                             .foregroundStyle(netWorthChange > 0 ? Theme.positiveAmount : Theme.negativeAmount)
-                            .privacySensitive()
+                            .privateAmount()
                     }
                 }
 
@@ -211,13 +211,13 @@ struct UpdateBalancesView: View {
                                 Spacer()
                                 Text(item.amount, format: currency)
                                     .foregroundStyle(.secondary)
-                                    .privacySensitive()
+                                    .privateAmount()
                                 Image(systemName: "arrow.right")
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                                 Text(newAmounts[item.id] ?? item.amount, format: currency)
                                     .bold()
-                                    .privacySensitive()
+                                    .privateAmount()
                             }
                             .font(.subheadline)
                         }

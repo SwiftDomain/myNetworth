@@ -114,7 +114,7 @@ struct CSVImportView: View {
             Spacer()
             Text(entry.amount, format: currency)
                 .foregroundStyle(entry.isAsset ? Theme.positiveAmount : .red)
-                .privacySensitive()
+                .privateAmount()
         }
     }
 

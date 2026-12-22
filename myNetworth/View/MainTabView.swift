@@ -23,21 +23,6 @@ struct HideAmountsButton: View {
     }
 }
 
-/// Hides a chart's value axis while amounts are hidden, so its scale doesn't give them away.
-private struct PrivateChartAxis: ViewModifier {
-    @Environment(\.redactionReasons) private var redactionReasons
-
-    func body(content: Content) -> some View {
-        content.chartYAxis(redactionReasons.contains(.privacy) ? .hidden : .automatic)
-    }
-}
-
-extension View {
-    func privateChartAxis() -> some View {
-        modifier(PrivateChartAxis())
-    }
-}
-
 // MARK: - Large Titles
 
 extension View {
@@ -91,7 +76,7 @@ private struct LargeTitleStyler: UIViewRepresentable {
 // MARK: - Main Tab View
 
 enum AppTab: Hashable {
-    case home, accounts, plan, settings
+    case home, year, plan, settings
 }
 
 struct MainTabView: View {
@@ -99,16 +84,17 @@ struct MainTabView: View {
     @AppStorage(SharedStore.hideAmountsKey, store: SharedStore.defaults) private var hideAmounts = false
     @AppStorage(QuickStartView.seenKey) private var hasSeenQuickStart = false
     @State private var selectedTab = AppTab.home
+    @State private var yearSelection = YearSelection()
     @State private var showingQuickStart = false
 
     var body: some View {
         TabView(selection: $selectedTab) {
             Tab("Home", systemImage: "house.fill", value: AppTab.home) {
-                HomeTab(viewModel: viewModel)
+                HomeTab(viewModel: viewModel, onOpenYear: openYear)
             }
 
-            Tab("Accounts", systemImage: "list.bullet.rectangle.portrait.fill", value: AppTab.accounts) {
-                AccountsTab(viewModel: viewModel)
+            Tab("Year", systemImage: "list.bullet.rectangle.portrait.fill", value: AppTab.year) {
+                YearTab(viewModel: viewModel, selection: $yearSelection)
             }
 
             Tab("Plan", systemImage: "target", value: AppTab.plan) {
@@ -126,10 +112,16 @@ struct MainTabView: View {
                 }
             }
         }
-        // Amounts marked `.privacySensitive()` are masked while this is on.
+        // Amounts marked `.privateAmount()` are masked while this is on.
         .redacted(reason: hideAmounts ? .privacy : [])
         .onChange(of: AppRouter.shared.checkInRequests) {
-            selectedTab = .home
+            // Home opens the check-in, except for a year without accounts, which is on the Year tab.
+            if case .addAccounts(let year) = viewModel.checkInStep() {
+                AppRouter.shared.hasPendingCheckIn = false
+                openYear(year, .assets)
+            } else {
+                selectedTab = .home
+            }
         }
         .onChange(of: hideAmounts) {
             // The widgets mask amounts too, so redraw them straight away.
@@ -150,6 +142,13 @@ struct MainTabView: View {
         .fullScreenCover(isPresented: $showingQuickStart) {
             QuickStartView(viewModel: viewModel)
         }
+    }
+
+    private func openYear(_ year: Int, _ section: YearSection) {
+        // A search left on the Year tab would hide some of the year's accounts.
+        viewModel.searchText = ""
+        yearSelection.open(year, section, currentYear: viewModel.shownYear(selected: nil))
+        selectedTab = .year
     }
 }
 
@@ -273,7 +272,7 @@ private struct PlanRow: View {
                     detail
                         .font(.caption)
                         .foregroundStyle(Theme.textSecondary)
-                        .privacySensitive()
+                        .privateAmount()
                 } else {
                     detail
                         .font(.caption)

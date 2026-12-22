@@ -14,12 +14,14 @@ enum Theme {
     static let assetGradient2 = Color("bgAsset2")
     static let liabilityGradient1 = Color("bgLiability1")
     static let liabilityGradient2 = Color("bgLiability2")
-    static let summaryGradient1 = Color(red: 0.05, green: 0.15, blue: 0.35)
-    static let summaryGradient2 = Color(red: 0.1, green: 0.25, blue: 0.45)
 
     // Semantic
     static let positiveAmount = Color.green
     static let negativeAmount = Color.red
+    /// Behind white text that says something typed needs fixing. Red text is hard to read on the blue cards.
+    static let errorBackground = Color(red: 0xC8 / 255, green: 0x10 / 255, blue: 0x2E / 255)
+    /// Around the box that needs fixing, light enough to stand out on the blue cards.
+    static let errorBorder = Color(red: 1.0, green: 0x6B / 255, blue: 0x6B / 255)
     static let accent = Color.accentColor
     /// Links on the dark cards, light enough to read on the blue background.
     static let link = Color(red: 0.45, green: 0.75, blue: 1.0)

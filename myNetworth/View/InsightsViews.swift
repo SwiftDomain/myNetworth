@@ -49,7 +49,7 @@ struct WhatChangedCard: View {
                     .font(.subheadline)
                     .foregroundStyle(Theme.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
-                    .privacySensitive()
+                    .privateAmount()
 
                 if narration != nil {
                     Text("Written on this device by Apple Intelligence")
@@ -68,7 +68,7 @@ struct WhatChangedCard: View {
                         .font(.title3)
                         .bold()
                         .foregroundStyle(effectColor(change.change))
-                        .privacySensitive()
+                        .privateAmount()
                 }
 
                 Spacer()
@@ -84,7 +84,7 @@ struct WhatChangedCard: View {
             Text("Assets \(signed(change.assetsChange)) · Debts \(signed(change.liabilitiesChange))")
                 .font(.caption)
                 .foregroundStyle(Theme.textSecondary)
-                .privacySensitive()
+                .privateAmount()
 
             if !change.gains.isEmpty {
                 moverList("Biggest boosts", change.gains)
@@ -139,7 +139,7 @@ struct WhatChangedCard: View {
                         .font(.subheadline)
                         .bold()
                         .foregroundStyle(effectColor(item.netWorthEffect))
-                        .privacySensitive()
+                        .privateAmount()
                 }
             }
         }
@@ -153,7 +153,7 @@ struct WhatChangedCard: View {
             Text(shortList(names))
                 .font(.subheadline)
                 .foregroundStyle(Theme.textPrimary)
-                .privacySensitive(showsAmounts)
+                .privateAmount(showsAmounts)
         }
     }
 
@@ -222,7 +222,7 @@ struct OverallInsightsCard: View {
                                     .font(.subheadline)
                                     .bold()
                                     .foregroundStyle(effectColor(category.netWorthEffect))
-                                    .privacySensitive()
+                                    .privateAmount()
                             }
                         }
                     }
@@ -244,7 +244,7 @@ struct OverallInsightsCard: View {
                 .font(.title3)
                 .bold()
                 .foregroundStyle(effectColor(value))
-                .privacySensitive()
+                .privateAmount()
         }
     }
 
@@ -257,7 +257,7 @@ struct OverallInsightsCard: View {
             Text("\(String(step.year)): \(signed(step.change)) vs \(String(step.previousYear))")
                 .font(.subheadline)
                 .foregroundStyle(Theme.textPrimary)
-                .privacySensitive()
+                .privateAmount()
         }
     }
 

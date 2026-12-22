@@ -4,13 +4,11 @@
 //
 
 import SwiftUI
-import Charts
 
 // MARK: - Home Tab
 
 /// Where Home can take the user.
 private enum HomeDestination: Hashable {
-    case year(Int, YearSection)
     case debtPlanner
     case ask
 }
@@ -21,10 +19,12 @@ private enum HomeSheet: Identifiable {
     case updateBalances(year: Int)
     case addGoal
     case quickStart
+    case whatIf(NetWorthTimeline, NetWorthProjection)
 
     var id: String {
         switch self {
         case .quickStart: "quickStart"
+        case .whatIf: "whatIf"
         case .addYear: "addYear"
         case .updateBalances(let year): "updateBalances-\(year)"
         case .addGoal: "addGoal"
@@ -34,10 +34,14 @@ private enum HomeSheet: Identifiable {
 
 struct HomeTab: View {
     var viewModel: NetWorthViewModel
+    /// Opens the Year tab on a section of a year.
+    let onOpenYear: (Int, YearSection) -> Void
     @AppStorage(DebtPayoffView.strategyKey) private var strategy = PayoffStrategy.snowball
     @State private var path = NavigationPath()
     @State private var sheet: HomeSheet?
     @State private var newYear = Calendar.current.component(.year, from: .now)
+    /// The year chosen on the chart, or nil for the current one.
+    @State private var selectedYear: Int?
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -46,13 +50,32 @@ struct HomeTab: View {
 
                 ScrollView {
                     VStack(spacing: 20) {
-                        let summary = viewModel.netWorthSummary
+                        let timeline = viewModel.netWorthTimeline
+                        let year = timeline.map(shownYear)
 
-                        if let summary {
-                            NavigationLink(value: HomeDestination.year(summary.year, .summary)) {
-                                NetWorthCard(summary: summary, currencyCode: viewModel.currencyCode)
+                        if let timeline, let year {
+                            NetWorthChartCard(
+                                timeline: timeline,
+                                selectedYear: year,
+                                currencyCode: viewModel.currencyCode,
+                                lastUpdated: viewModel.netWorthSummary?.lastUpdated
+                            ) { newYear in
+                                // Back on the current year, follow it when a new one starts.
+                                selectedYear = newYear == timeline.currentYear ? nil : newYear
                             }
-                            .buttonStyle(.plain)
+
+                            // Needs two years of data, for a path to compare with.
+                            if let projection = viewModel.netWorthProjection {
+                                WhatIfCard {
+                                    sheet = .whatIf(timeline, projection)
+                                }
+                            }
+
+                            if timeline.entry(for: year)?.kind != .estimated {
+                                YearDetailsButton(year: year) {
+                                    onOpenYear(year, .summary)
+                                }
+                            }
                         }
 
                         if let step = viewModel.nextStep(strategy: strategy) {
@@ -63,12 +86,13 @@ struct HomeTab: View {
                             AllCaughtUpCard()
                         }
 
-                        if viewModel.goals.contains(where: { !$0.isAchieved }) {
-                            GoalPreviewCard(viewModel: viewModel)
+                        // Follows the year chosen on the chart, so it sits above the goal, which doesn't.
+                        if let year {
+                            WhatChangedCard(viewModel: viewModel, year: year)
                         }
 
-                        if let summary {
-                            WhatChangedCard(viewModel: viewModel, year: summary.year)
+                        if viewModel.goals.contains(where: { !$0.isAchieved }) {
+                            GoalPreviewCard(viewModel: viewModel)
                         }
 
                         XyroxAdCard()
@@ -92,8 +116,6 @@ struct HomeTab: View {
             }
             .navigationDestination(for: HomeDestination.self) { destination in
                 switch destination {
-                case .year(let year, let section):
-                    YearDetailView(viewModel: viewModel, year: year, initialSection: section)
                 case .debtPlanner:
                     DebtPayoffView(viewModel: viewModel)
                 case .ask:
@@ -104,14 +126,16 @@ struct HomeTab: View {
                 switch sheet {
                 case .addYear:
                     AddYearView(viewModel: viewModel, newYear: $newYear) { addedYear in
-                        path.append(HomeDestination.year(addedYear, .summary))
+                        onOpenYear(addedYear, .summary)
                     }
                 case .updateBalances(let year):
                     UpdateBalancesView(viewModel: viewModel, year: year)
                 case .addGoal:
-                    AddGoalView(viewModel: viewModel)
+                    GoalEditor(viewModel: viewModel)
                 case .quickStart:
                     QuickStartView(viewModel: viewModel)
+                case .whatIf(let timeline, let projection):
+                    WhatIfView(viewModel: viewModel, timeline: timeline, projection: projection)
                 }
             }
             // The monthly reminder was tapped: open the check-in, or whatever comes first.
@@ -124,6 +148,11 @@ struct HomeTab: View {
         }
     }
 
+    /// The chosen year, or the current one if it's been deleted since.
+    private func shownYear(in timeline: NetWorthTimeline) -> Int {
+        selectedYear.flatMap { timeline.entry(for: $0)?.year } ?? timeline.currentYear
+    }
+
     private func perform(_ step: NextStep) {
         switch step {
         case .addFirstYear:
@@ -132,7 +161,7 @@ struct HomeTab: View {
             newYear = year
             sheet = .addYear
         case .addAccounts(let year):
-            path.append(HomeDestination.year(year, .assets))
+            onOpenYear(year, .assets)
         case .updateBalances(let year, _):
             sheet = .updateBalances(year: year)
         case .setFirstGoal:
@@ -143,94 +172,29 @@ struct HomeTab: View {
     }
 }
 
-// MARK: - Net Worth Card
+// MARK: - Year Details Button
 
-/// The latest net worth, how it changed since the previous year, and the trend so far.
-struct NetWorthCard: View {
-    let summary: NetWorthSummary
-    let currencyCode: String
-
-    private var currency: IntegerFormatStyle<Int>.Currency {
-        .currency(code: currencyCode).precision(.fractionLength(0))
-    }
+/// Opens the Year tab on the year Home shows.
+private struct YearDetailsButton: View {
+    let year: Int
+    let action: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        Button(action: action) {
             HStack {
-                Text("Net Worth")
-                    .font(.subheadline)
-                    .foregroundStyle(Theme.textSecondary)
-
+                Label("\(String(year)) details", systemImage: "chart.pie.fill")
                 Spacer()
-
-                Text(String(summary.year))
-                    .font(.subheadline)
-                    .bold()
-                    .foregroundStyle(.blue)
-            }
-
-            Text(summary.netWorth, format: currency)
-                .font(.system(size: 40, weight: .bold, design: .rounded))
-                .foregroundStyle(Theme.textPrimary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.5)
-                .privacySensitive()
-
-            if let change = summary.change {
-                HStack(spacing: 6) {
-                    Image(systemName: change.change >= 0 ? "arrow.up.right" : "arrow.down.right")
-
-                    Text(abs(change.change), format: currency)
-                        .privacySensitive()
-
-                    if let percent = change.percentChange {
-                        Text("(\(abs(percent), format: .number.precision(.fractionLength(1)))%)")
-                    }
-
-                    Text("since \(String(change.previousYear))")
-                        .foregroundStyle(Theme.textSecondary)
-                }
-                .font(.subheadline)
-                .foregroundStyle(change.change >= 0 ? Theme.positiveAmount : Theme.negativeAmount)
-            }
-
-            if summary.trend.count >= 2 {
-                Chart(summary.trend) { point in
-                    LineMark(
-                        x: .value("Year", point.year),
-                        y: .value("Net Worth", point.netWorth)
-                    )
-                    .interpolationMethod(.monotone)
-                    .foregroundStyle(.blue)
-
-                    PointMark(
-                        x: .value("Year", point.year),
-                        y: .value("Net Worth", point.netWorth)
-                    )
-                    .symbolSize(20)
-                    .foregroundStyle(.blue)
-                }
-                .chartXAxis(.hidden)
-                .chartYAxis(.hidden)
-                .frame(height: 64)
-                .accessibilityHidden(true)
-            }
-
-            if let lastUpdated = summary.lastUpdated {
-                Text("Updated \(lastUpdated, format: .relative(presentation: .named))")
-                    .font(.caption)
+                Image(systemName: "chevron.right")
                     .foregroundStyle(Theme.textSecondary)
+                    .accessibilityHidden(true)
             }
+            .font(.headline)
+            .foregroundStyle(Theme.textPrimary)
+            .padding()
+            .background(Theme.cardBackground)
+            .clipShape(.rect(cornerRadius: 16))
         }
-        .padding()
-        .background(
-            RoundedRectangle(cornerRadius: 20)
-                .fill(Theme.cardBackground)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 20)
-                        .stroke(Theme.cardBorder, lineWidth: 1)
-                )
-        )
+        .buttonStyle(.plain)
     }
 }
 

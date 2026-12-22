@@ -185,7 +185,7 @@ struct SmallNetWorthView: View {
                 .bold()
                 .foregroundStyle(snapshot.netWorth >= 0 ? .green : .red)
                 .minimumScaleFactor(0.5)
-                .privacySensitive()
+                .privateAmount()
 
             if let change = snapshot.percentageChange {
                 HStack(spacing: 2) {
@@ -228,7 +228,7 @@ struct MediumNetWorthView: View {
                     .bold()
                     .foregroundStyle(snapshot.netWorth >= 0 ? .green : .red)
                     .minimumScaleFactor(0.5)
-                    .privacySensitive()
+                    .privateAmount()
 
                 if let change = snapshot.percentageChange, let previousYear = snapshot.previousYear {
                     HStack(spacing: 4) {
@@ -253,7 +253,7 @@ struct MediumNetWorthView: View {
                         .bold()
                         .foregroundStyle(.green)
                         .minimumScaleFactor(0.7)
-                        .privacySensitive()
+                        .privateAmount()
                 }
 
                 VStack(alignment: .trailing, spacing: 4) {
@@ -265,7 +265,7 @@ struct MediumNetWorthView: View {
                         .bold()
                         .foregroundStyle(.red)
                         .minimumScaleFactor(0.7)
-                        .privacySensitive()
+                        .privateAmount()
                 }
             }
         }
@@ -288,7 +288,7 @@ struct InlineNetWorthView: View {
             if let snapshot {
                 Label {
                     Text("Net worth \(snapshot.netWorth, format: .currency(code: currencyCode).notation(.compactName))")
-                        .privacySensitive()
+                        .privateAmount()
                 } icon: {
                     Image(systemName: "chart.line.uptrend.xyaxis")
                 }
@@ -324,7 +324,7 @@ struct CircularNetWorthView: View {
                         .bold()
                         .lineLimit(1)
                         .minimumScaleFactor(0.5)
-                        .privacySensitive()
+                        .privateAmount()
                 }
             }
             .padding(4)
@@ -349,7 +349,7 @@ struct RectangularNetWorthView: View {
                     .font(.headline)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
-                    .privacySensitive()
+                    .privateAmount()
 
                 if let change = snapshot.percentageChange, let previousYear = snapshot.previousYear {
                     Text("\(change >= 0 ? "Up" : "Down") \(abs(change), format: .number.precision(.fractionLength(1)))% since \(String(previousYear))")
@@ -402,6 +402,7 @@ struct TrendChart: View {
                 AxisValueLabel()
             }
         }
+        .privateChart()
     }
 
     /// The first and last years, when years are shown.
@@ -429,7 +430,7 @@ struct RectangularTrendView: View {
                     Text(snapshot.netWorth, format: .currency(code: currencyCode).notation(.compactName))
                         .font(.caption)
                         .bold()
-                        .privacySensitive()
+                        .privateAmount()
                 }
             }
 
@@ -469,7 +470,7 @@ struct MediumTrendView: View {
                     Text(snapshot.netWorth, format: currency)
                         .font(.headline)
                         .foregroundStyle(snapshot.netWorth >= 0 ? .green : .red)
-                        .privacySensitive()
+                        .privateAmount()
                 }
             }
 
@@ -478,7 +479,7 @@ struct MediumTrendView: View {
                 Text("\(change >= 0 ? "+" : "−")\(abs(change), format: currency) since \(String(first.year))")
                     .font(.caption)
                     .foregroundStyle(change >= 0 ? .green : .red)
-                    .privacySensitive()
+                    .privateAmount()
 
                 TrendChart(points: snapshot.trend, showsYears: true)
                     .foregroundStyle(.blue)
@@ -540,13 +541,13 @@ struct GoalPaceText: View {
             Text("On track · around \(projected, format: monthYear)")
         case .behind(let perMonth):
             Text("Behind · \(goal.isDebtGoal ? "pay down" : "save") \(perMonth, format: currency)/mo")
-                .privacySensitive()
+                .privateAmount()
         case .needs(let perMonth):
             Text("\(goal.isDebtGoal ? "Pay down" : "Save") \(perMonth, format: currency)/mo to make it")
-                .privacySensitive()
+                .privateAmount()
         case .overdue(let remaining):
             Text("Date passed · \(remaining, format: currency) to go")
-                .privacySensitive()
+                .privateAmount()
         case .noDate(let projected?):
             Text("Around \(projected, format: monthYear) at your pace")
         case .noDate(nil):
@@ -578,7 +579,7 @@ struct GoalAmountText: View {
                 Text("Goal \(goal.targetAmount, format: currency)")
             }
         }
-        .privacySensitive()
+        .privateAmount()
     }
 }
 

@@ -171,7 +171,7 @@ struct AskView: View {
                         .font(.subheadline)
                         .foregroundStyle(Theme.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
-                        .privacySensitive()
+                        .privateAmount()
 
                     if exchange.isWrittenByModel {
                         Label("Written on this iPhone by Apple Intelligence", systemImage: "sparkles")

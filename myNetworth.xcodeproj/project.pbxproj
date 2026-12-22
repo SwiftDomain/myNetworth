@@ -23,6 +23,7 @@
 		3EAA00072F000004001016E5 /* GoalsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00062F000004001016E5 /* GoalsView.swift */; };
 		3EAA00092F000005001016E5 /* DebtPayoffView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00082F000005001016E5 /* DebtPayoffView.swift */; };
 		3EAA000D2F000007001016E5 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA000C2F000007001016E5 /* SharedStore.swift */; };
+		3EAA00752F000015001016E5 /* PrivateAmounts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00742F000015001016E5 /* PrivateAmounts.swift */; };
 		3EAA000F2F000008001016E5 /* UpdateBalancesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA000E2F000008001016E5 /* UpdateBalancesView.swift */; };
 		3EAA00112F000009001016E5 /* DebtPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00102F000009001016E5 /* DebtPlanner.swift */; };
 		3EAA00132F00000A001016E5 /* Insights.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00122F00000A001016E5 /* Insights.swift */; };
@@ -30,12 +31,13 @@
 		3EAA00222F00000D001016E5 /* Dashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00212F00000D001016E5 /* Dashboard.swift */; };
 		3EAA00242F00000D001016E5 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00232F00000D001016E5 /* MainTabView.swift */; };
 		3EAA00262F00000D001016E5 /* HomeTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00252F00000D001016E5 /* HomeTab.swift */; };
-		3EAA00282F00000D001016E5 /* AccountsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00272F00000D001016E5 /* AccountsTab.swift */; };
+		3EAA00282F00000D001016E5 /* YearTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00272F00000D001016E5 /* YearTab.swift */; };
 		3EAA002A2F00000E001016E5 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00292F00000E001016E5 /* WidgetSnapshot.swift */; };
 		3EAA002B2F00000E001016E5 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00292F00000E001016E5 /* WidgetSnapshot.swift */; };
 		3EAA002D2F00000E001016E5 /* NetWorthWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA002C2F00000E001016E5 /* NetWorthWidget.swift */; };
 		3EAA00312F00000E001016E5 /* FinancialItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E3EDAB22EE39E1D001016E5 /* FinancialItem.swift */; };
 		3EAA00322F00000E001016E5 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA000C2F000007001016E5 /* SharedStore.swift */; };
+		3EAA00762F000015001016E5 /* PrivateAmounts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00742F000015001016E5 /* PrivateAmounts.swift */; };
 		3EAA00342F00000E001016E5 /* NetWorthWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3EAA00332F00000E001016E5 /* NetWorthWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		3EAA00412F00000F001016E5 /* Reminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00402F00000F001016E5 /* Reminders.swift */; };
 		3EAA00432F00000F001016E5 /* QuickStart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00422F00000F001016E5 /* QuickStart.swift */; };
@@ -47,6 +49,28 @@
 		3EAA004E2F000012001016E5 /* GoalCoach.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA004C2F000012001016E5 /* GoalCoach.swift */; };
 		3EAA00502F000012001016E5 /* CSVImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA004F2F000012001016E5 /* CSVImport.swift */; };
 		3EAA00522F000012001016E5 /* CSVImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00512F000012001016E5 /* CSVImportView.swift */; };
+		3EAA00572F000015001016E5 /* NetWorthTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00562F000015001016E5 /* NetWorthTimeline.swift */; };
+		3EAA00592F000015001016E5 /* NetWorthChartCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00582F000015001016E5 /* NetWorthChartCard.swift */; };
+		3EAA005B2F000015001016E5 /* NetWorthYearChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA005A2F000015001016E5 /* NetWorthYearChart.swift */; };
+		3EAA005D2F000015001016E5 /* YearMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA005C2F000015001016E5 /* YearMenu.swift */; };
+		3EAA00732F000015001016E5 /* YearSummaryDetails.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00722F000015001016E5 /* YearSummaryDetails.swift */; };
+		3EAA00712F000015001016E5 /* YearHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00702F000015001016E5 /* YearHistory.swift */; };
+		3EAA006F2F000015001016E5 /* YearTotalsCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA006E2F000015001016E5 /* YearTotalsCard.swift */; };
+		3EAA00802F000015001016E5 /* CategoryEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA007F2F000015001016E5 /* CategoryEditor.swift */; };
+		3EAA007E2F000015001016E5 /* GoalEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA007D2F000015001016E5 /* GoalEditor.swift */; };
+		3EAA007C2F000015001016E5 /* FieldBoxRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA007B2F000015001016E5 /* FieldBoxRow.swift */; };
+		3EAA00842F000015001016E5 /* AmountField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00832F000015001016E5 /* AmountField.swift */; };
+		3EAA00782F000015001016E5 /* UpdateBalancesCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00772F000015001016E5 /* UpdateBalancesCard.swift */; };
+		3EAA005F2F000015001016E5 /* NetWorthChangeLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA005E2F000015001016E5 /* NetWorthChangeLabel.swift */; };
+		3EAA00612F000015001016E5 /* SavingsPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00602F000015001016E5 /* SavingsPlan.swift */; };
+		3EAA00812F000015001016E5 /* TypedAmount.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00822F000015001016E5 /* TypedAmount.swift */; };
+		3EAA007A2F000015001016E5 /* YearSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00792F000015001016E5 /* YearSelection.swift */; };
+		3EAA00632F000015001016E5 /* GoalForecast.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00622F000015001016E5 /* GoalForecast.swift */; };
+		3EAA00652F000015001016E5 /* WhatIfView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00642F000015001016E5 /* WhatIfView.swift */; };
+		3EAA00672F000015001016E5 /* WhatIfChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00662F000015001016E5 /* WhatIfChart.swift */; };
+		3EAA00692F000015001016E5 /* WhatIfCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00682F000015001016E5 /* WhatIfCard.swift */; };
+		3EAA006B2F000015001016E5 /* WhatIfInputCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA006A2F000015001016E5 /* WhatIfInputCard.swift */; };
+		3EAA006D2F000015001016E5 /* WhatIfGoalCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA006C2F000015001016E5 /* WhatIfGoalCard.swift */; };
 		3EAA00552F000014001016E5 /* XyroxAd.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00542F000014001016E5 /* XyroxAd.swift */; };
 		3EBC70B02EFF1031009DF832 /* CategoryBreakdownTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EBC70AF2EFF1031009DF832 /* CategoryBreakdownTile.swift */; };
 /* End PBXBuildFile section */
@@ -101,6 +125,7 @@
 		3EAA00062F000004001016E5 /* GoalsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalsView.swift; sourceTree = "<group>"; };
 		3EAA00082F000005001016E5 /* DebtPayoffView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebtPayoffView.swift; sourceTree = "<group>"; };
 		3EAA000C2F000007001016E5 /* SharedStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedStore.swift; sourceTree = "<group>"; };
+		3EAA00742F000015001016E5 /* PrivateAmounts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivateAmounts.swift; sourceTree = "<group>"; };
 		3EAA000E2F000008001016E5 /* UpdateBalancesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateBalancesView.swift; sourceTree = "<group>"; };
 		3EAA00102F000009001016E5 /* DebtPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebtPlanner.swift; sourceTree = "<group>"; };
 		3EAA00122F00000A001016E5 /* Insights.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Insights.swift; sourceTree = "<group>"; };
@@ -109,7 +134,7 @@
 		3EAA00212F00000D001016E5 /* Dashboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dashboard.swift; sourceTree = "<group>"; };
 		3EAA00232F00000D001016E5 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
 		3EAA00252F00000D001016E5 /* HomeTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTab.swift; sourceTree = "<group>"; };
-		3EAA00272F00000D001016E5 /* AccountsTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountsTab.swift; sourceTree = "<group>"; };
+		3EAA00272F00000D001016E5 /* YearTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YearTab.swift; sourceTree = "<group>"; };
 		3EAA00292F00000E001016E5 /* WidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
 		3EAA002C2F00000E001016E5 /* NetWorthWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetWorthWidget.swift; sourceTree = "<group>"; };
 		3EAA002E2F00000E001016E5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -126,6 +151,28 @@
 		3EAA004F2F000012001016E5 /* CSVImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSVImport.swift; sourceTree = "<group>"; };
 		3EAA00512F000012001016E5 /* CSVImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSVImportView.swift; sourceTree = "<group>"; };
 		3EAA00532F000013001016E5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		3EAA00562F000015001016E5 /* NetWorthTimeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetWorthTimeline.swift; sourceTree = "<group>"; };
+		3EAA00582F000015001016E5 /* NetWorthChartCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetWorthChartCard.swift; sourceTree = "<group>"; };
+		3EAA005A2F000015001016E5 /* NetWorthYearChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetWorthYearChart.swift; sourceTree = "<group>"; };
+		3EAA005C2F000015001016E5 /* YearMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YearMenu.swift; sourceTree = "<group>"; };
+		3EAA00722F000015001016E5 /* YearSummaryDetails.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YearSummaryDetails.swift; sourceTree = "<group>"; };
+		3EAA00702F000015001016E5 /* YearHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YearHistory.swift; sourceTree = "<group>"; };
+		3EAA006E2F000015001016E5 /* YearTotalsCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YearTotalsCard.swift; sourceTree = "<group>"; };
+		3EAA007F2F000015001016E5 /* CategoryEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryEditor.swift; sourceTree = "<group>"; };
+		3EAA007D2F000015001016E5 /* GoalEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalEditor.swift; sourceTree = "<group>"; };
+		3EAA007B2F000015001016E5 /* FieldBoxRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldBoxRow.swift; sourceTree = "<group>"; };
+		3EAA00832F000015001016E5 /* AmountField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmountField.swift; sourceTree = "<group>"; };
+		3EAA00772F000015001016E5 /* UpdateBalancesCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateBalancesCard.swift; sourceTree = "<group>"; };
+		3EAA005E2F000015001016E5 /* NetWorthChangeLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetWorthChangeLabel.swift; sourceTree = "<group>"; };
+		3EAA00602F000015001016E5 /* SavingsPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavingsPlan.swift; sourceTree = "<group>"; };
+		3EAA00822F000015001016E5 /* TypedAmount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypedAmount.swift; sourceTree = "<group>"; };
+		3EAA00792F000015001016E5 /* YearSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YearSelection.swift; sourceTree = "<group>"; };
+		3EAA00622F000015001016E5 /* GoalForecast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalForecast.swift; sourceTree = "<group>"; };
+		3EAA00642F000015001016E5 /* WhatIfView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatIfView.swift; sourceTree = "<group>"; };
+		3EAA00662F000015001016E5 /* WhatIfChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatIfChart.swift; sourceTree = "<group>"; };
+		3EAA00682F000015001016E5 /* WhatIfCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatIfCard.swift; sourceTree = "<group>"; };
+		3EAA006A2F000015001016E5 /* WhatIfInputCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatIfInputCard.swift; sourceTree = "<group>"; };
+		3EAA006C2F000015001016E5 /* WhatIfGoalCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatIfGoalCard.swift; sourceTree = "<group>"; };
 		3EAA00542F000014001016E5 /* XyroxAd.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XyroxAd.swift; sourceTree = "<group>"; };
 		3EBC70AF2EFF1031009DF832 /* CategoryBreakdownTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryBreakdownTile.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -214,10 +261,27 @@
 				3EAA00082F000005001016E5 /* DebtPayoffView.swift */,
 				3EAA00232F00000D001016E5 /* MainTabView.swift */,
 				3EAA00252F00000D001016E5 /* HomeTab.swift */,
-				3EAA00272F00000D001016E5 /* AccountsTab.swift */,
+				3EAA00272F00000D001016E5 /* YearTab.swift */,
 				3EAA00442F00000F001016E5 /* QuickStartView.swift */,
 				3EAA004A2F000011001016E5 /* AskView.swift */,
 				3EAA00512F000012001016E5 /* CSVImportView.swift */,
+				3EAA00582F000015001016E5 /* NetWorthChartCard.swift */,
+				3EAA005A2F000015001016E5 /* NetWorthYearChart.swift */,
+				3EAA005C2F000015001016E5 /* YearMenu.swift */,
+				3EAA00722F000015001016E5 /* YearSummaryDetails.swift */,
+				3EAA00702F000015001016E5 /* YearHistory.swift */,
+				3EAA006E2F000015001016E5 /* YearTotalsCard.swift */,
+				3EAA007F2F000015001016E5 /* CategoryEditor.swift */,
+				3EAA007D2F000015001016E5 /* GoalEditor.swift */,
+				3EAA007B2F000015001016E5 /* FieldBoxRow.swift */,
+				3EAA00832F000015001016E5 /* AmountField.swift */,
+				3EAA00772F000015001016E5 /* UpdateBalancesCard.swift */,
+				3EAA005E2F000015001016E5 /* NetWorthChangeLabel.swift */,
+				3EAA00642F000015001016E5 /* WhatIfView.swift */,
+				3EAA00662F000015001016E5 /* WhatIfChart.swift */,
+				3EAA00682F000015001016E5 /* WhatIfCard.swift */,
+				3EAA006A2F000015001016E5 /* WhatIfInputCard.swift */,
+				3EAA006C2F000015001016E5 /* WhatIfGoalCard.swift */,
 				3EAA00542F000014001016E5 /* XyroxAd.swift */,
 			);
 			path = View;
@@ -233,10 +297,16 @@
 				3EAA00122F00000A001016E5 /* Insights.swift */,
 				3EAA00022F000002001016E5 /* MigrationManager.swift */,
 				3EAA000C2F000007001016E5 /* SharedStore.swift */,
+				3EAA00742F000015001016E5 /* PrivateAmounts.swift */,
 				3EAA00212F00000D001016E5 /* Dashboard.swift */,
 				3EAA00292F00000E001016E5 /* WidgetSnapshot.swift */,
 				3EAA00402F00000F001016E5 /* Reminders.swift */,
 				3EAA00422F00000F001016E5 /* QuickStart.swift */,
+				3EAA00562F000015001016E5 /* NetWorthTimeline.swift */,
+				3EAA00602F000015001016E5 /* SavingsPlan.swift */,
+				3EAA00822F000015001016E5 /* TypedAmount.swift */,
+				3EAA00792F000015001016E5 /* YearSelection.swift */,
+				3EAA00622F000015001016E5 /* GoalForecast.swift */,
 				3EAA00462F000010001016E5 /* Coaching.swift */,
 				3EAA00482F000011001016E5 /* Assistant.swift */,
 				3EAA004C2F000012001016E5 /* GoalCoach.swift */,
@@ -422,10 +492,11 @@
 				3EAA00072F000004001016E5 /* GoalsView.swift in Sources */,
 				3EAA00092F000005001016E5 /* DebtPayoffView.swift in Sources */,
 				3EAA000D2F000007001016E5 /* SharedStore.swift in Sources */,
+				3EAA00752F000015001016E5 /* PrivateAmounts.swift in Sources */,
 				3EAA00222F00000D001016E5 /* Dashboard.swift in Sources */,
 				3EAA00242F00000D001016E5 /* MainTabView.swift in Sources */,
 				3EAA00262F00000D001016E5 /* HomeTab.swift in Sources */,
-				3EAA00282F00000D001016E5 /* AccountsTab.swift in Sources */,
+				3EAA00282F00000D001016E5 /* YearTab.swift in Sources */,
 				3EAA002A2F00000E001016E5 /* WidgetSnapshot.swift in Sources */,
 				3EAA00412F00000F001016E5 /* Reminders.swift in Sources */,
 				3EAA00432F00000F001016E5 /* QuickStart.swift in Sources */,
@@ -436,6 +507,28 @@
 				3EAA004D2F000012001016E5 /* GoalCoach.swift in Sources */,
 				3EAA00502F000012001016E5 /* CSVImport.swift in Sources */,
 				3EAA00522F000012001016E5 /* CSVImportView.swift in Sources */,
+				3EAA00572F000015001016E5 /* NetWorthTimeline.swift in Sources */,
+				3EAA00592F000015001016E5 /* NetWorthChartCard.swift in Sources */,
+				3EAA005B2F000015001016E5 /* NetWorthYearChart.swift in Sources */,
+				3EAA005D2F000015001016E5 /* YearMenu.swift in Sources */,
+				3EAA00732F000015001016E5 /* YearSummaryDetails.swift in Sources */,
+				3EAA00712F000015001016E5 /* YearHistory.swift in Sources */,
+				3EAA006F2F000015001016E5 /* YearTotalsCard.swift in Sources */,
+				3EAA00802F000015001016E5 /* CategoryEditor.swift in Sources */,
+				3EAA007E2F000015001016E5 /* GoalEditor.swift in Sources */,
+				3EAA007C2F000015001016E5 /* FieldBoxRow.swift in Sources */,
+				3EAA00842F000015001016E5 /* AmountField.swift in Sources */,
+				3EAA00782F000015001016E5 /* UpdateBalancesCard.swift in Sources */,
+				3EAA005F2F000015001016E5 /* NetWorthChangeLabel.swift in Sources */,
+				3EAA00612F000015001016E5 /* SavingsPlan.swift in Sources */,
+				3EAA00812F000015001016E5 /* TypedAmount.swift in Sources */,
+				3EAA007A2F000015001016E5 /* YearSelection.swift in Sources */,
+				3EAA00632F000015001016E5 /* GoalForecast.swift in Sources */,
+				3EAA00652F000015001016E5 /* WhatIfView.swift in Sources */,
+				3EAA00672F000015001016E5 /* WhatIfChart.swift in Sources */,
+				3EAA00692F000015001016E5 /* WhatIfCard.swift in Sources */,
+				3EAA006B2F000015001016E5 /* WhatIfInputCard.swift in Sources */,
+				3EAA006D2F000015001016E5 /* WhatIfGoalCard.swift in Sources */,
 				3EAA00552F000014001016E5 /* XyroxAd.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -455,6 +548,7 @@
 				3EAA002B2F00000E001016E5 /* WidgetSnapshot.swift in Sources */,
 				3EAA00312F00000E001016E5 /* FinancialItem.swift in Sources */,
 				3EAA00322F00000E001016E5 /* SharedStore.swift in Sources */,
+				3EAA00762F000015001016E5 /* PrivateAmounts.swift in Sources */,
 				3EAA004E2F000012001016E5 /* GoalCoach.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

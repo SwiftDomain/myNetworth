@@ -211,7 +211,7 @@ struct QuickStartView: View {
                         Text("Net worth \(netWorth, format: currency)")
                             .font(.subheadline)
                             .bold()
-                            .privacySensitive()
+                            .privateAmount()
                     }
 
                     Spacer(minLength: 0)

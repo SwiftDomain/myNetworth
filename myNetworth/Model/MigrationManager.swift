@@ -9,8 +9,7 @@ import Foundation
 /// Migrates data from UserDefaults (legacy) to SwiftData (modern).
 enum MigrationManager {
 
-    static func migrateIfNeeded(modelContext: ModelContext) {
-        let defaults = UserDefaults.standard
+    static func migrateIfNeeded(modelContext: ModelContext, defaults: UserDefaults = .standard) {
         guard !defaults.bool(forKey: "swiftdata_migration_complete") else { return }
 
         // Check if there's any legacy data to migrate
@@ -64,6 +63,8 @@ enum MigrationManager {
             }
         }
 
+        // Saved before it's marked as moved: otherwise a force-quit in between would lose it.
+        try? modelContext.save()
         defaults.set(true, forKey: "swiftdata_migration_complete")
     }
 }

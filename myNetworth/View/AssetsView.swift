@@ -8,12 +8,10 @@
 import SwiftUI
 import SwiftData
 
-// MARK: - Assets View
-
-struct AssetsView: View {
+/// A year's assets, for a screen that scrolls.
+struct AssetsContent: View {
 
     var viewModel: NetWorthViewModel
-
     let year: Int
 
     private var yearAssets: [FinancialItem] {
@@ -21,44 +19,36 @@ struct AssetsView: View {
     }
 
     var body: some View {
-        ZStack {
-            Background(bgColor1: Theme.assetGradient1, bgColor2: Theme.assetGradient2)
-
-            ScrollView {
-                VStack(spacing: 16) {
-                    if yearAssets.isEmpty {
-                        EmptyStateView(
-                            icon: "dollarsign.circle",
-                            message: "No assets yet",
-                            subMessage: "Add your first asset for \(year)"
-                        )
-                        .padding(.top, 100)
-                    } else {
-                        ForEach(yearAssets) { asset in
-                            FinancialItemCard(
-                                viewModel: viewModel,
-                                item: asset,
-                                type: .asset,
-                                onDelete: { viewModel.deleteAsset(asset) }
-                            )
-                        }
-
-                        CategoryChartView(
-                            data: viewModel.getCategoryData(for: .asset, year: year),
-                            title: "Assets by Category",
-                            color: .green
-                        )
-                    }
+        VStack(spacing: 16) {
+            if yearAssets.isEmpty {
+                EmptyStateView(
+                    icon: "dollarsign.circle",
+                    message: "No assets yet",
+                    subMessage: "Add your first asset for \(year)"
+                )
+                .padding(.top, 100)
+            } else {
+                ForEach(yearAssets) { asset in
+                    FinancialItemCard(
+                        viewModel: viewModel,
+                        item: asset,
+                        type: .asset,
+                        onDelete: { viewModel.deleteAsset(asset) }
+                    )
                 }
-                .padding()
+
+                CategoryChartView(
+                    data: viewModel.getCategoryData(for: .asset, year: year),
+                    title: "Assets by Category",
+                    color: .green
+                )
             }
         }
-        .searchable(text: Bindable(viewModel).searchText, prompt: "Search assets")
     }
 }
 
 #Preview {
-    AssetsView(
+    AssetsContent(
         viewModel: NetWorthViewModel(modelContext: try! ModelContainer(
             for: FinancialItem.self, TrackedYear.self, UserSettings.self,
             Goal.self, RecurringItem.self, Milestone.self, CustomCategory.self,
@@ -66,4 +56,6 @@ struct AssetsView: View {
         ).mainContext),
         year: 2025
     )
+    .padding()
+    .background(Color.black)
 }

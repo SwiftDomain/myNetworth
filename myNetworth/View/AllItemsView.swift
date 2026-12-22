@@ -8,9 +8,10 @@
 import SwiftUI
 import SwiftData
 
-// MARK: - All Items View
+// MARK: - All Items Content
 
-struct AllItemsView: View {
+/// A year's assets and debts in two lists, for a screen that scrolls.
+struct AllItemsContent: View {
 
     var viewModel: NetWorthViewModel
     let year: Int
@@ -24,117 +25,43 @@ struct AllItemsView: View {
     }
 
     var body: some View {
-        ZStack {
-            Background(bgColor1: Theme.summaryGradient1, bgColor2: Theme.summaryGradient2)
+        VStack(spacing: 20) {
+            // Assets Section
+            if !yearAssets.isEmpty {
+                ItemSection(
+                    viewModel: viewModel,
+                    title: "Assets",
+                    icon: "dollarsign.circle.fill",
+                    color: Theme.positiveAmount,
+                    items: yearAssets,
+                    type: .asset,
+                    onDelete: { viewModel.deleteAsset($0) }
+                )
+            }
 
-            VStack(spacing: 0) {
-                ScrollView {
-                    VStack(spacing: 20) {
-                        // Quick Stats
-                        HStack(spacing: 12) {
-                            StatCard(
-                                title: "Assets",
-                                amount: viewModel.getYearData(for: year).assets,
-                                currencyCode: viewModel.currencyCode,
-                                color: Theme.positiveAmount
-                            )
+            // Liabilities Section
+            if !yearLiabilities.isEmpty {
+                ItemSection(
+                    viewModel: viewModel,
+                    title: "Liabilities",
+                    icon: "creditcard.fill",
+                    color: Theme.negativeAmount,
+                    items: yearLiabilities,
+                    type: .liability,
+                    onDelete: { viewModel.deleteLiability($0) }
+                )
+            }
 
-                            StatCard(
-                                title: "Liabilities",
-                                amount: viewModel.getYearData(for: year).liabilities,
-                                currencyCode: viewModel.currencyCode,
-                                color: Theme.negativeAmount
-                            )
-                        }
-
-                        // Net Worth
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Net Worth")
-                                .font(.caption)
-                                .foregroundStyle(Theme.textSecondary)
-                            Text(viewModel.getYearData(for: year).netWorth, format: .currency(code: viewModel.currencyCode).precision(.fractionLength(0)))
-                                .font(.title2)
-                                .bold()
-                                .foregroundStyle(.blue)
-                                .privacySensitive()
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding()
-                        .background(
-                            LinearGradient(
-                                colors: [Color.blue.opacity(0.3), Color.blue.opacity(0.4)],
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            )
-                        )
-                        .clipShape(.rect(cornerRadius: 12))
-
-                        // Assets Section
-                        if !yearAssets.isEmpty {
-                            ItemSection(
-                                viewModel: viewModel,
-                                title: "Assets",
-                                icon: "dollarsign.circle.fill",
-                                color: Theme.positiveAmount,
-                                items: yearAssets,
-                                type: .asset,
-                                onDelete: { viewModel.deleteAsset($0) }
-                            )
-                        }
-
-                        // Liabilities Section
-                        if !yearLiabilities.isEmpty {
-                            ItemSection(
-                                viewModel: viewModel,
-                                title: "Liabilities",
-                                icon: "creditcard.fill",
-                                color: Theme.negativeAmount,
-                                items: yearLiabilities,
-                                type: .liability,
-                                onDelete: { viewModel.deleteLiability($0) }
-                            )
-                        }
-
-                        // Empty State
-                        if yearAssets.isEmpty && yearLiabilities.isEmpty {
-                            EmptyStateView(
-                                icon: "tray",
-                                message: "No items yet",
-                                subMessage: "Add your first asset or liability for \(year)"
-                            )
-                            .padding(.top, 40)
-                        }
-                    }
-                    .padding()
-                }
+            // Empty State
+            if yearAssets.isEmpty && yearLiabilities.isEmpty {
+                EmptyStateView(
+                    icon: "tray",
+                    message: "No items yet",
+                    subMessage: "Add your first asset or liability for \(year)"
+                )
+                .padding(.top, 40)
             }
         }
-        .searchable(text: Bindable(viewModel).searchText, prompt: "Search all items")
-    }
-}
-
-// MARK: - Stat Card
-
-struct StatCard: View {
-    let title: String
-    let amount: Int
-    let currencyCode: String
-    let color: Color
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(title)
-                .font(.caption)
-                .foregroundStyle(Theme.textSecondary)
-            Text(amount, format: .currency(code: currencyCode).precision(.fractionLength(0)))
-                .font(.headline)
-                .foregroundStyle(color)
-                .privacySensitive()
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding()
-        .background(Theme.cardBackground)
-        .clipShape(.rect(cornerRadius: 12))
     }
 }
 
@@ -219,7 +146,7 @@ struct FinancialItemCard: View {
                         .font(.title2)
                         .bold()
                         .foregroundStyle(type == .asset ? Theme.positiveAmount : Theme.negativeAmount)
-                        .privacySensitive()
+                        .privateAmount()
                 }
 
                 Spacer()
