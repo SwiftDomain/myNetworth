@@ -40,7 +40,8 @@ struct AssetsContent: View {
                 CategoryChartView(
                     data: viewModel.getCategoryData(for: .asset, year: year),
                     title: "Assets by Category",
-                    color: .green
+                    currencyCode: viewModel.currencyCode,
+                    color: { viewModel.color(forCategory: $0, type: .asset) }
                 )
             }
         }

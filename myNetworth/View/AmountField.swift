@@ -15,9 +15,14 @@ struct AmountField: View {
         TextField(title, text: $amount.text, prompt: prompt)
             .keyboardType(.numberPad)
             .task(id: amount.text) {
-                // Rewriting the text while digits are still coming in loses some of them.
-                try? await Task.sleep(for: .milliseconds(400))
-                guard !Task.isCancelled else { return }
+                // Rewriting the text while digits are still coming in loses some of them. A digit can
+                // land before this task is cancelled or restarted for it, so check for one too.
+                var typed: String
+                repeat {
+                    typed = amount.text
+                    try? await Task.sleep(for: .milliseconds(400))
+                    guard !Task.isCancelled else { return }
+                } while amount.text != typed
                 amount.addSeparators()
             }
             .accessibilityLabel(title)

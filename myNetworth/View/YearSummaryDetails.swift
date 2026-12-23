@@ -20,21 +20,26 @@ struct YearSummaryDetails: View {
             // What Changed (shown when an earlier year has data)
             WhatChangedCard(viewModel: viewModel, year: year)
 
-            // Assets Breakdown
-            CategoryBreakdownTile(
-                yearData: yearData,
-                type: .asset,
-                currencyCode: viewModel.currencyCode,
-                color: { viewModel.color(forCategory: $0, type: .asset) }
-            )
+            // A Mac window has room for both side by side, unless it's narrow.
+            if DeviceWording.current.isMac {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 20) {
+                        breakdown(of: .asset)
+                            .frame(minWidth: 300, maxWidth: .infinity)
+                        breakdown(of: .liability)
+                            .frame(minWidth: 300, maxWidth: .infinity)
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
 
-            // Liabilities Breakdown
-            CategoryBreakdownTile(
-                yearData: yearData,
-                type: .liability,
-                currencyCode: viewModel.currencyCode,
-                color: { viewModel.color(forCategory: $0, type: .liability) }
-            )
+                    VStack(spacing: 20) {
+                        breakdown(of: .asset)
+                        breakdown(of: .liability)
+                    }
+                }
+            } else {
+                breakdown(of: .asset)
+                breakdown(of: .liability)
+            }
 
             // Financial Overview Chart
             VStack(alignment: .leading, spacing: 12) {
@@ -81,5 +86,14 @@ struct YearSummaryDetails: View {
             .background(Theme.subtleBackground)
             .clipShape(.rect(cornerRadius: 16))
         }
+    }
+
+    private func breakdown(of type: ItemType) -> some View {
+        CategoryBreakdownTile(
+            yearData: yearData,
+            type: type,
+            currencyCode: viewModel.currencyCode,
+            color: { viewModel.color(forCategory: $0, type: type) }
+        )
     }
 }

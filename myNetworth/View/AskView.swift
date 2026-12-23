@@ -44,8 +44,8 @@ struct AskView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
                         Text(canAskAnything
-                            ? "Ask about your net worth, accounts, debts or goals. Answers are written on your iPhone from your own numbers, and nothing leaves your phone."
-                            : "Pick a question and the app answers it from your numbers. Typing your own questions needs Apple Intelligence, which isn't available on this iPhone.")
+                            ? "Ask about your net worth, accounts, debts or goals. Answers are written on your \(DeviceWording.current.device) from your own numbers, and nothing leaves it."
+                            : "Pick a question and the app answers it from your numbers. Typing your own questions needs Apple Intelligence, which isn't available on this \(DeviceWording.current.device).")
                             .font(.subheadline)
                             .foregroundStyle(Theme.textSecondary)
 
@@ -174,7 +174,7 @@ struct AskView: View {
                         .privateAmount()
 
                     if exchange.isWrittenByModel {
-                        Label("Written on this iPhone by Apple Intelligence", systemImage: "sparkles")
+                        Label("Written on this \(DeviceWording.current.device) by Apple Intelligence", systemImage: "sparkles")
                             .font(.caption2)
                             .foregroundStyle(Theme.textSecondary)
                     }

@@ -87,7 +87,7 @@ struct BiometricLockView: View {
             Background(bgColor1: Theme.mainGradient1, bgColor2: Theme.mainGradient2)
 
             VStack(spacing: 24) {
-                Image(systemName: "faceid")
+                Image(systemName: DeviceWording.current.biometricsSymbol)
                     .font(.system(size: 60))
                     .foregroundStyle(.blue)
 
@@ -393,41 +393,6 @@ struct FormField<Content: View>: View {
     }
 }
 
-// MARK: - Category Chart
-
-struct CategoryChartView: View {
-    let data: [(String, Int)]
-    let title: String
-    let color: Color
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(title)
-                .font(.headline)
-                .foregroundStyle(Theme.textPrimary)
-                .padding()
-
-            if !data.isEmpty {
-                Chart(data, id: \.0) { item in
-                    SectorMark(
-                        angle: .value("Amount", item.1),
-                        innerRadius: .ratio(0.5),
-                        angularInset: 2
-                    )
-                    .foregroundStyle(by: .value("Category", item.0))
-                }
-                .scaledToFit()
-                .privateChart()
-                // The card is dark in every appearance, so keep the chart's legend light.
-                .environment(\.colorScheme, .dark)
-            }
-        }
-        .padding()
-        .background(Theme.cardBackground)
-        .clipShape(.rect(cornerRadius: 16))
-    }
-}
-
 // MARK: - Background
 
 struct Background: View {
@@ -452,12 +417,4 @@ struct Background: View {
             FinancialItem.self, TrackedYear.self, UserSettings.self,
             Goal.self, RecurringItem.self, Milestone.self, CustomCategory.self, DebtTerms.self,
         ], inMemory: true)
-}
-
-#Preview("Category Chart") {
-    CategoryChartView(
-        data: [("Car", 50), ("House", 30), ("Credit Card", 50), ("Jewelry", 30)],
-        title: "Test Title",
-        color: .black
-    )
 }

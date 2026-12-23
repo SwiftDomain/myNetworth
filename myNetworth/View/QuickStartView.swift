@@ -57,11 +57,11 @@ struct QuickStartView: View {
                                 .bold()
                                 .foregroundStyle(Theme.textPrimary)
 
-                            Text("Tap what you have, then add rough amounts. It takes about a minute, and you can add more later.")
+                            Text("\(DeviceWording.current.tap) what you have, then add rough amounts. It takes about a minute, and you can add more later.")
                                 .font(.subheadline)
                                 .foregroundStyle(Theme.textSecondary)
 
-                            Text("Already use myNetworth on another device? Tap Skip, and your numbers will appear once iCloud syncs.")
+                            Text("Already use myNetworth on another device? \(DeviceWording.current.tap) Skip, and your numbers will appear once iCloud syncs.")
                                 .font(.footnote)
                                 .foregroundStyle(Theme.textSecondary)
                         }

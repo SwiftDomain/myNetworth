@@ -32,7 +32,7 @@ struct AmountFieldTests {
         view as? UITextField ?? view.subviews.lazy.compactMap { textField(in: $0) }.first
     }
 
-    @Test("Keeps every digit, however fast they're typed", arguments: [0, 5, 20, 410])
+    @Test("Keeps every digit, however fast they're typed", arguments: [0, 5, 20, 410, 415])
     func keepsEveryDigit(milliseconds: Int) async throws {
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)
@@ -50,8 +50,8 @@ struct AmountFieldTests {
         }
         #expect(model.amount.value == 1_234_567)
 
-        // The separators are added once typing pauses.
-        try await Task.sleep(for: .milliseconds(700))
+        // The separators are added once typing pauses, or a pause later if a digit landed during it.
+        try await Task.sleep(for: .milliseconds(1200))
         #expect(field.text == 1_234_567.formatted(.number))
     }
 }

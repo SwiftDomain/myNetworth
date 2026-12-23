@@ -40,7 +40,8 @@ struct LiabilitiesContent: View {
                 CategoryChartView(
                     data: viewModel.getCategoryData(for: .liability, year: year),
                     title: "Liabilities by Category",
-                    color: .red
+                    currencyCode: viewModel.currencyCode,
+                    color: { viewModel.color(forCategory: $0, type: .liability) }
                 )
             }
         }
