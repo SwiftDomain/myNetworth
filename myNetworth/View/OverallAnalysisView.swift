@@ -234,10 +234,15 @@ struct NetWorthChartView: View {
                 }
             }
             .chartYAxis {
-                AxisMarks(position: .leading) { _ in
+                AxisMarks(position: .leading) { value in
                     AxisGridLine()
-                    AxisValueLabel()
-                        .foregroundStyle(.white)
+                    AxisValueLabel {
+                        // The default style turns to "3.0E6" in the millions.
+                        if let amount = value.as(Int.self) {
+                            Text(formatNumber(amount))
+                                .foregroundStyle(.white)
+                        }
+                    }
                 }
             }
             .privateChartAxis()
