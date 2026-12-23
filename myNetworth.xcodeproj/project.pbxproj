@@ -63,12 +63,17 @@
 		3EAA00782F000015001016E5 /* UpdateBalancesCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00772F000015001016E5 /* UpdateBalancesCard.swift */; };
 		3EAA005F2F000015001016E5 /* NetWorthChangeLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA005E2F000015001016E5 /* NetWorthChangeLabel.swift */; };
 		3EAA00612F000015001016E5 /* SavingsPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00602F000015001016E5 /* SavingsPlan.swift */; };
+		3EAA00882F000015001016E5 /* DeviceWording.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00872F000015001016E5 /* DeviceWording.swift */; };
+		3EAA00862F000015001016E5 /* CategoryShares.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00852F000015001016E5 /* CategoryShares.swift */; };
 		3EAA00812F000015001016E5 /* TypedAmount.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00822F000015001016E5 /* TypedAmount.swift */; };
 		3EAA007A2F000015001016E5 /* YearSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00792F000015001016E5 /* YearSelection.swift */; };
 		3EAA00632F000015001016E5 /* GoalForecast.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00622F000015001016E5 /* GoalForecast.swift */; };
 		3EAA00652F000015001016E5 /* WhatIfView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00642F000015001016E5 /* WhatIfView.swift */; };
 		3EAA00672F000015001016E5 /* WhatIfChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00662F000015001016E5 /* WhatIfChart.swift */; };
 		3EAA00692F000015001016E5 /* WhatIfCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00682F000015001016E5 /* WhatIfCard.swift */; };
+		3EAA008F2F000015001016E5 /* HiddenWindowTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA008E2F000015001016E5 /* HiddenWindowTitle.swift */; };
+		3EAA008D2F000015001016E5 /* ExportButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA008C2F000015001016E5 /* ExportButton.swift */; };
+		3EAA008A2F000015001016E5 /* CategoryChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00892F000015001016E5 /* CategoryChartView.swift */; };
 		3EAA006B2F000015001016E5 /* WhatIfInputCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA006A2F000015001016E5 /* WhatIfInputCard.swift */; };
 		3EAA006D2F000015001016E5 /* WhatIfGoalCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA006C2F000015001016E5 /* WhatIfGoalCard.swift */; };
 		3EAA00552F000014001016E5 /* XyroxAd.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAA00542F000014001016E5 /* XyroxAd.swift */; };
@@ -119,6 +124,7 @@
 		3E3EDAC32EE39F87001016E5 /* LiabilitiesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiabilitiesView.swift; sourceTree = "<group>"; };
 		3E3EDAC72EE39FEC001016E5 /* OverallAnalysisView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverallAnalysisView.swift; sourceTree = "<group>"; };
 		3E8D7E1E2F5B87DC00C7215D /* myNetworthRelease.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = myNetworthRelease.entitlements; sourceTree = "<group>"; };
+		3EAA008B2F000015001016E5 /* myNetworthMac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = myNetworthMac.entitlements; sourceTree = "<group>"; };
 		3EAA00002F000001001016E5 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		3EAA00022F000002001016E5 /* MigrationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MigrationManager.swift; sourceTree = "<group>"; };
 		3EAA00042F000003001016E5 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
@@ -165,12 +171,17 @@
 		3EAA00772F000015001016E5 /* UpdateBalancesCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateBalancesCard.swift; sourceTree = "<group>"; };
 		3EAA005E2F000015001016E5 /* NetWorthChangeLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetWorthChangeLabel.swift; sourceTree = "<group>"; };
 		3EAA00602F000015001016E5 /* SavingsPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavingsPlan.swift; sourceTree = "<group>"; };
+		3EAA00872F000015001016E5 /* DeviceWording.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceWording.swift; sourceTree = "<group>"; };
+		3EAA00852F000015001016E5 /* CategoryShares.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryShares.swift; sourceTree = "<group>"; };
 		3EAA00822F000015001016E5 /* TypedAmount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypedAmount.swift; sourceTree = "<group>"; };
 		3EAA00792F000015001016E5 /* YearSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YearSelection.swift; sourceTree = "<group>"; };
 		3EAA00622F000015001016E5 /* GoalForecast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalForecast.swift; sourceTree = "<group>"; };
 		3EAA00642F000015001016E5 /* WhatIfView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatIfView.swift; sourceTree = "<group>"; };
 		3EAA00662F000015001016E5 /* WhatIfChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatIfChart.swift; sourceTree = "<group>"; };
 		3EAA00682F000015001016E5 /* WhatIfCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatIfCard.swift; sourceTree = "<group>"; };
+		3EAA008E2F000015001016E5 /* HiddenWindowTitle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HiddenWindowTitle.swift; sourceTree = "<group>"; };
+		3EAA008C2F000015001016E5 /* ExportButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportButton.swift; sourceTree = "<group>"; };
+		3EAA00892F000015001016E5 /* CategoryChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryChartView.swift; sourceTree = "<group>"; };
 		3EAA006A2F000015001016E5 /* WhatIfInputCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatIfInputCard.swift; sourceTree = "<group>"; };
 		3EAA006C2F000015001016E5 /* WhatIfGoalCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatIfGoalCard.swift; sourceTree = "<group>"; };
 		3EAA00542F000014001016E5 /* XyroxAd.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XyroxAd.swift; sourceTree = "<group>"; };
@@ -235,6 +246,7 @@
 			children = (
 				3EAA00302F00000E001016E5 /* myNetworth.entitlements */,
 				3E8D7E1E2F5B87DC00C7215D /* myNetworthRelease.entitlements */,
+				3EAA008B2F000015001016E5 /* myNetworthMac.entitlements */,
 				3EAA00532F000013001016E5 /* Info.plist */,
 				3E3EDAB12EE39DAB001016E5 /* Model */,
 				3E3EDAB02EE39DA1001016E5 /* View */,
@@ -280,6 +292,9 @@
 				3EAA00642F000015001016E5 /* WhatIfView.swift */,
 				3EAA00662F000015001016E5 /* WhatIfChart.swift */,
 				3EAA00682F000015001016E5 /* WhatIfCard.swift */,
+				3EAA008E2F000015001016E5 /* HiddenWindowTitle.swift */,
+				3EAA008C2F000015001016E5 /* ExportButton.swift */,
+				3EAA00892F000015001016E5 /* CategoryChartView.swift */,
 				3EAA006A2F000015001016E5 /* WhatIfInputCard.swift */,
 				3EAA006C2F000015001016E5 /* WhatIfGoalCard.swift */,
 				3EAA00542F000014001016E5 /* XyroxAd.swift */,
@@ -304,6 +319,8 @@
 				3EAA00422F00000F001016E5 /* QuickStart.swift */,
 				3EAA00562F000015001016E5 /* NetWorthTimeline.swift */,
 				3EAA00602F000015001016E5 /* SavingsPlan.swift */,
+				3EAA00872F000015001016E5 /* DeviceWording.swift */,
+				3EAA00852F000015001016E5 /* CategoryShares.swift */,
 				3EAA00822F000015001016E5 /* TypedAmount.swift */,
 				3EAA00792F000015001016E5 /* YearSelection.swift */,
 				3EAA00622F000015001016E5 /* GoalForecast.swift */,
@@ -521,12 +538,17 @@
 				3EAA00782F000015001016E5 /* UpdateBalancesCard.swift in Sources */,
 				3EAA005F2F000015001016E5 /* NetWorthChangeLabel.swift in Sources */,
 				3EAA00612F000015001016E5 /* SavingsPlan.swift in Sources */,
+				3EAA00882F000015001016E5 /* DeviceWording.swift in Sources */,
+				3EAA00862F000015001016E5 /* CategoryShares.swift in Sources */,
 				3EAA00812F000015001016E5 /* TypedAmount.swift in Sources */,
 				3EAA007A2F000015001016E5 /* YearSelection.swift in Sources */,
 				3EAA00632F000015001016E5 /* GoalForecast.swift in Sources */,
 				3EAA00652F000015001016E5 /* WhatIfView.swift in Sources */,
 				3EAA00672F000015001016E5 /* WhatIfChart.swift in Sources */,
 				3EAA00692F000015001016E5 /* WhatIfCard.swift in Sources */,
+				3EAA008F2F000015001016E5 /* HiddenWindowTitle.swift in Sources */,
+				3EAA008D2F000015001016E5 /* ExportButton.swift in Sources */,
+				3EAA008A2F000015001016E5 /* CategoryChartView.swift in Sources */,
 				3EAA006B2F000015001016E5 /* WhatIfInputCard.swift in Sources */,
 				3EAA006D2F000015001016E5 /* WhatIfGoalCard.swift in Sources */,
 				3EAA00552F000014001016E5 /* XyroxAd.swift in Sources */,
@@ -695,14 +717,16 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = myNetworth/myNetworth.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = myNetworth/myNetworthMac.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = 5G4KHSNPYL;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = myNetworth/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
@@ -721,14 +745,15 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 26.1;
-				MARKETING_VERSION = 3.0.1;
+				MARKETING_VERSION = 3.1;
 				PRODUCT_BUNDLE_IDENTIFIER = SwiftDomain.myNetworth;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				SUPPORTS_MACCATALYST = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -745,14 +770,16 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = myNetworth/myNetworthRelease.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = myNetworth/myNetworthMac.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = 5G4KHSNPYL;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = myNetworth/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
@@ -771,14 +798,15 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 26.1;
-				MARKETING_VERSION = 3.0.1;
+				MARKETING_VERSION = 3.1;
 				PRODUCT_BUNDLE_IDENTIFIER = SwiftDomain.myNetworth;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				SUPPORTS_MACCATALYST = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -794,17 +822,19 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = 5G4KHSNPYL;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 3.0.1;
+				MACOSX_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 3.1;
 				PRODUCT_BUNDLE_IDENTIFIER = SwiftDomain.myNetworthTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				SUPPORTS_MACCATALYST = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
@@ -819,17 +849,19 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = 5G4KHSNPYL;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 3.0.1;
+				MACOSX_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 3.1;
 				PRODUCT_BUNDLE_IDENTIFIER = SwiftDomain.myNetworthTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				SUPPORTS_MACCATALYST = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
@@ -844,8 +876,10 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = NetWorthWidget/NetWorthWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = 5G4KHSNPYL;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = NetWorthWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Net Worth";
@@ -856,14 +890,16 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 3.0.1;
+				MACOSX_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 3.1;
 				PRODUCT_BUNDLE_IDENTIFIER = SwiftDomain.myNetworth.NetWorthWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				SKIP_INSTALL = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				SUPPORTS_MACCATALYST = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
@@ -877,8 +913,10 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = NetWorthWidget/NetWorthWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = 5G4KHSNPYL;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = NetWorthWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Net Worth";
@@ -889,14 +927,16 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 3.0.1;
+				MACOSX_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 3.1;
 				PRODUCT_BUNDLE_IDENTIFIER = SwiftDomain.myNetworth.NetWorthWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				SKIP_INSTALL = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				SUPPORTS_MACCATALYST = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;

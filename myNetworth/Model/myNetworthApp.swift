@@ -63,6 +63,7 @@ struct myNetworthApp: App {
     var body: some Scene {
         WindowGroup {
             HomePage()
+                .hiddenWindowTitle()
                 .overlay {
                     if showLaunchAd {
                         XyroxLaunchAd(onFinish: hideLaunchAd)

@@ -167,7 +167,7 @@ struct YearTab: View {
             EmptyStateView(
                 icon: "tray",
                 message: "No accounts in \(year) yet",
-                subMessage: "Tap + to add what you own and owe"
+                subMessage: "\(DeviceWording.current.tap) + to add what you own and owe"
             )
             .padding(.vertical, 20)
         } else {

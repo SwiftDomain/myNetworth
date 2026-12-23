@@ -58,7 +58,7 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    Toggle("Require Face ID", isOn: Bindable(viewModel.settings).requireBiometricLock)
+                    Toggle("Require \(DeviceWording.current.biometrics)", isOn: Bindable(viewModel.settings).requireBiometricLock)
                     Toggle("Hide Amounts", isOn: $hideAmounts)
                 } header: {
                     Text("Privacy")
@@ -84,7 +84,7 @@ struct SettingsView: View {
                     if notificationsDenied {
                         VStack(alignment: .leading, spacing: 6) {
                             Text("Notifications are turned off for myNetworth.")
-                            Button("Turn On in iOS Settings") {
+                            Button("Turn On in \(DeviceWording.current.systemSettings)") {
                                 if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
                                     openURL(url)
                                 }
@@ -120,27 +120,15 @@ struct SettingsView: View {
                         }
 
                         if let csvURL {
-                            ShareLink(
-                                "Export CSV",
-                                item: csvURL,
-                                preview: SharePreview("Net Worth \(String(exportYear)).csv")
-                            )
+                            ExportButton("Export CSV", file: csvURL)
                         }
 
                         if let pdfURL {
-                            ShareLink(
-                                "Export PDF Report",
-                                item: pdfURL,
-                                preview: SharePreview("Net Worth \(String(exportYear)).pdf")
-                            )
+                            ExportButton("Export PDF Report", file: pdfURL)
                         }
 
                         if let allYearsCSVURL {
-                            ShareLink(
-                                "Export All Years (CSV)",
-                                item: allYearsCSVURL,
-                                preview: SharePreview("Net Worth All Years.csv")
-                            )
+                            ExportButton("Export All Years (CSV)", file: allYearsCSVURL)
                         }
                     }
                 }
@@ -331,6 +319,14 @@ struct ManageCategoriesView: View {
                             }
                         }
                         .accessibilityHint("Edits the category")
+                        .contextMenu {
+                            // Not everyone can swipe on a Mac.
+                            if DeviceWording.current.isMac {
+                                Button("Delete", systemImage: "trash", role: .destructive) {
+                                    viewModel.deleteCustomCategory(cat)
+                                }
+                            }
+                        }
                     }
                     .onDelete { indexSet in
                         for index in indexSet {
@@ -340,7 +336,9 @@ struct ManageCategoriesView: View {
                 } header: {
                     Text("Custom Categories")
                 } footer: {
-                    Text("Tap a category to change it. Swipe left to delete it.")
+                    Text(DeviceWording.current.isMac
+                        ? "Click a category to change it. Control-click to delete it."
+                        : "Tap a category to change it. Swipe left to delete it.")
                 }
             }
         }

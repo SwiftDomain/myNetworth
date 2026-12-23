@@ -105,6 +105,7 @@ struct MainTabView: View {
                 SettingsView(viewModel: viewModel)
             }
         }
+        .macSidebar()
         .overlay {
             if let goal = viewModel.goalToCelebrate {
                 GoalCelebrationView(goal: goal, currencyCode: viewModel.currencyCode) {
@@ -149,6 +150,18 @@ struct MainTabView: View {
         viewModel.searchText = ""
         yearSelection.open(year, section, currentYear: viewModel.shownYear(selected: nil))
         selectedTab = .year
+    }
+}
+
+private extension View {
+    /// Shows the tabs in a sidebar on the Mac, and as they are elsewhere.
+    @ViewBuilder
+    func macSidebar() -> some View {
+        if DeviceWording.current.isMac {
+            tabViewStyle(.sidebarAdaptable)
+        } else {
+            self
+        }
     }
 }
 
@@ -204,7 +217,7 @@ struct PlanTab: View {
                                 icon: "bubble.left.and.text.bubble.right",
                                 color: .purple,
                                 title: "Ask About Your Money",
-                                detail: Text("Questions about your numbers, answered on your iPhone")
+                                detail: Text("Questions about your numbers, answered on your \(DeviceWording.current.device)")
                             )
                         }
                     }

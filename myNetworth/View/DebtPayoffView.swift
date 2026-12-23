@@ -195,7 +195,7 @@ struct DebtPayoffView: View {
                 strategyCard(avalanche, comparedTo: snowball)
             }
 
-            Text("Tap a method to see its payoff order.")
+            Text("\(DeviceWording.current.tap) a method to see its payoff order.")
                 .font(.caption)
                 .foregroundStyle(Theme.textSecondary)
         }
@@ -336,7 +336,7 @@ struct DebtPayoffView: View {
                 .font(.headline)
                 .foregroundStyle(Theme.textPrimary)
 
-            Text("Tap a debt to set its interest rate and minimum payment. Turn off In plan to leave a debt out.")
+            Text("\(DeviceWording.current.tap) a debt to set its interest rate and minimum payment. Turn off In plan to leave a debt out.")
                 .font(.caption)
                 .foregroundStyle(Theme.textSecondary)
 
@@ -511,7 +511,7 @@ struct DebtTermsEditor: View {
                     }
                     .onTapGesture { focusedField = .minimum }
                 } footer: {
-                    Text("Tap a box to type. Find these on your latest statement. They're saved for this debt and used in every year it appears.")
+                    Text("\(DeviceWording.current.tap) a box to type. Find these on your latest statement. They're saved for this debt and used in every year it appears.")
                 }
 
                 Section {

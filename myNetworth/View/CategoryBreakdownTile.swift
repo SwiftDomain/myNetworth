@@ -24,6 +24,10 @@ struct CategoryBreakdownTile: View {
             .map { (name: $0.key, amount: $0.value) }
     }
 
+    private var percents: [Int] {
+        CategoryShares.percents(categories.map(\.amount))
+    }
+
     private var title: String {
         type == .asset ? "Assets by Category" : "Liabilities by Category"
     }
@@ -46,11 +50,12 @@ struct CategoryBreakdownTile: View {
                     .padding(.vertical, 20)
             } else {
                 VStack(spacing: 12) {
-                    ForEach(categories, id: \.name) { category in
+                    ForEach(Array(zip(categories, percents)), id: \.0.name) { category, percent in
                         CategoryRow(
                             name: category.name,
                             amount: category.amount,
                             total: total,
+                            percent: percent,
                             color: color(category.name),
                             currencyCode: currencyCode
                         )
@@ -59,6 +64,8 @@ struct CategoryBreakdownTile: View {
             }
         }
         .padding()
+        // Next to a taller tile, fills the same height.
+        .frame(maxHeight: .infinity, alignment: .top)
         .background(Theme.subtleBackground)
         .clipShape(.rect(cornerRadius: 16))
     }
@@ -70,6 +77,8 @@ struct CategoryRow: View {
     let name: String
     let amount: Int
     let total: Int
+    /// The share of the total to show, rounded so a year's shares add up to 100.
+    let percent: Int
     let color: Color
     var currencyCode: String = "USD"
 
@@ -100,7 +109,7 @@ struct CategoryRow: View {
                         .foregroundStyle(Theme.textPrimary)
                         .privateAmount()
 
-                    Text("\(Int(percentage * 100))%")
+                    Text("\(percent)%")
                         .font(.caption2)
                         .foregroundStyle(Theme.textSecondary.opacity(0.8))
                 }

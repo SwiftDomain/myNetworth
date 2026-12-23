@@ -264,7 +264,7 @@ struct NextStepCard: View {
     private var detail: Text {
         switch step {
         case .addFirstYear:
-            Text("Tap the accounts you have and add rough amounts.")
+            Text("\(DeviceWording.current.tap) the accounts you have and add rough amounts.")
         case .startYear(_, let sourceYear?):
             Text("Begin with \(String(sourceYear))'s balances and update what changed.")
         case .startYear(_, nil):
